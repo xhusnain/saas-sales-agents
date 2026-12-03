@@ -1,3 +1,5 @@
+<p align="center"><img src=".claude-plugin/icon.png" width="128" alt=""></p>
+
 # SaaS Sales Agents
 
 A Claude Code plugin that turns Claude into a B2B and SaaS sales team: a lead that

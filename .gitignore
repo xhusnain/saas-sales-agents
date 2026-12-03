@@ -5,3 +5,4 @@ data/
 .venv/
 __pycache__/
 evals/results/
+.DS_Store

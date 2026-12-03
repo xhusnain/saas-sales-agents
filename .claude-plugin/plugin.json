@@ -15,5 +15,6 @@
     "outbound",
     "discovery",
     "closing"
-  ]
+  ],
+  "icon": ".claude-plugin/icon.png"
 }
