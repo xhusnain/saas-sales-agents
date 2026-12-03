@@ -1,0 +1,6 @@
+# Raw scraped material stays local: transcripts are the creators' copyrighted work.
+data/
+*.m4a
+*.vtt
+.venv/
+__pycache__/
