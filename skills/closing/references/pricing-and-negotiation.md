@@ -2,6 +2,8 @@
 
 Read when presenting price, designing packages, answering a discount or "best price" request, or deciding whether a price gap is worth closing. Numbers are the named person's claims from their own businesses, not industry benchmarks. Much of Hormozi's and Saad's pricing material comes from services and consumer businesses; the SaaS translation is given where it differs.
 
+Companion files: `negotiation-prep.md` (alternatives, walk-away, give-get trades, buyer tactic counters, quote/defer/escalate) and `contract-terms.md` (what a discount does to margin, approval levels, risky terms). Run `scripts/deal_margin.py` before agreeing any discount or non-standard payment terms.
+
 ## 1. Before the number
 
 | Situation | Move | Source |

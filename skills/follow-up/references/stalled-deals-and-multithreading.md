@@ -36,19 +36,9 @@ Each pair is a loss and the later win that applied its lesson.
 
 **Lost to a phased offer.** In the same RFP, the competitor's small first phase beat a large all-at-once proposal. When the deal stalls on size, offer a smaller start scoped to one result.
 
-## 3. Account map
+## 3. Who is in the account
 
-Build it on the first call and update it after every conversation.
-
-| Role (Fisher's anatomy) | Who | What they're measured on | Their view of us | Last contact | Next step |
-|---|---|---|---|---|---|
-| Champion (sells for you internally) | | | | | |
-| Coach (gives you information, not power) | | | | | |
-| Economic buyer / decision maker | | | | | |
-| Influencers (users, IT, security, finance, procurement) | | | | | |
-| Blockers / enemies (prefer another option or the status quo) | | | | | |
-| The leader above the decision maker ("power line") | | | | | |
-| External: selection partner, platform vendor rep | | | | | |
+Map the people with the single stakeholder map in the `deal-review` skill (`skills/deal-review/references/qualification-and-stakeholders.md`): role, stance with evidence, what each is measured on, last two-way contact, who covers them, next move. Do not keep a second table here. For multi-threading, make sure the map also covers the leader above the decision maker (Fisher's "power line") and any outsider in the process (a selection partner, a platform vendor's rep).
 
 Questions to fill it (from Fisher, Finch, Harini, Saad):
 - Who else is affected if this works, and if it fails?
@@ -73,6 +63,38 @@ How many threads: Buckley's estimate is 6-10 decision makers in mid-market and 2
 8. **Get in the room** (Murray): visit when you can ("I'll be in the area anyway"); in-person contact moves relationships and timelines.
 9. **Partners** (Finch): if a platform or cloud vendor is in the deal, work with their rep, share your plan, and offer information.
 10. **Protect against churn of people** (Fisher): people get promoted, laid off or leave; a new leader brings a new agenda. Keep relationships at several levels, and track your champions when they move.
+
+### Multi-threading at every stage
+
+| Stage | Natural reason to bring someone new in | Who |
+|---|---|---|
+| First meeting | "Who else is affected, and who else will weigh in?" | Names for the map |
+| Discovery | "Before we go further, it'd help to hear how [process] runs day to day" | Users and team leads below the decision line |
+| Demo | A session tailored to their part: workflow for users, security for IT, cost for finance | Each evaluator |
+| Pilot or trial kick-off | Success criteria need sign-off from whoever will judge them | Decision maker, users |
+| Security review | Their security team has to complete it anyway | IT / security |
+| Proposal walk-through | "Who will read this, and what will they look for first?" | Economic buyer, finance |
+| Negotiation | Terms go to the people who own them | Procurement, legal |
+| After signature | Onboarding and the first result | Admins, other teams (expansion) |
+
+### When your contact refers you elsewhere
+
+- **Referred down** (a senior person hands you to a junior one): thank them and ask, "Would you like me to keep you posted if this goes somewhere?" That keeps a sponsor attached.
+- **Referred sideways** (a peer): ask for a short email introduction rather than calling cold.
+- **Referred up** (to their boss): ask for ten minutes with your contact first, to learn what the boss cares about and how to frame it.
+- In every case, thank the person who referred you the same day and record the link between the two contacts.
+
+### Red flags and the question that tests each
+
+| Red flag | Test it with |
+|---|---|
+| "We need to discuss internally" with no date | "Who's in that discussion, and when is it? Can I send something that helps?" |
+| "Just send a proposal" before scope or process is known | "Happy to. Who else will read it, and when are you deciding?" |
+| Only one person engaged on a group call | A separate note to the quiet person asking for their view |
+| Meetings rescheduled more than once | "Has the priority changed? It's fine if it has." |
+| "Best price?" before value has been discussed | "Before price: is this the right fit for [goal]?" |
+| A competitor already deep in a proof of concept | "What would need to be true for you to look at a second option?" |
+| "That makes sense" repeated with no questions | "What part of this would be hardest to get approved?" |
 
 ## 5. Pipeline habits that prevent stalls
 

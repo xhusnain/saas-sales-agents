@@ -40,6 +40,19 @@ Questions to answer for each persona at the bottom (Finch): how is their success
 
 **One detailed individual** (Saad's single-persona approach): write the persona as one person with title, location, salary range, where they spend time online and offline. Then buy or filter data for exactly that person.
 
+**Hard filters versus soft preferences.** Ask one question of every ICP attribute: "If an
+account matched everything except this, would we still contact them?" If no, it is a **hard
+filter**: it decides who is on the list (sub-sector, size floor, a region you can serve, a
+system you must integrate with). If yes, it is a **soft preference**: it ranks and personalises
+but never excludes (a trigger, a preferred tech stack, a title variant). Triggers are almost
+always soft. Keep hard filters few, because each one shrinks the market and adds data cost;
+check the most selective one first and stop enriching rows that fail it.
+
+Disqualifiers split the same way (general practice): **hard** means do not pursue (no path to
+budget, a problem the product cannot solve, locked into a multi-year contract with no exit);
+**soft** means change the motion, not the decision (a long timeline goes to nurture, too small
+goes to self-serve, the wrong use case goes to a redirect).
+
 ## 3. Segment scoring
 
 Margaret's six criteria, 1–5 each (total out of 30):
@@ -89,7 +102,7 @@ Procedure:
 3. About 100 people per list.
 4. Write one email template and one call opener per list, naming the priorities, challenges and outcomes that title in that industry cares about.
 5. Apply at least five filters (Venetz): four firmographic (one may be technographic) plus one exact job title.
-6. Apply exclusions: current customers, open opportunities, board members and investors, people contacted in the last 6–8 weeks.
+6. Apply exclusions: current customers, open opportunities, board members and investors, people contacted in the last 6–8 weeks. Then clean the list before any send (section 7).
 7. Recycle a worked list after 6–8 weeks (Murray: people do not remember you).
 8. Keep adding 5–10 accounts a day in open blocks (Rickman): lists are never finished.
 
@@ -111,7 +124,88 @@ From Saad and the Sell Better panel; tool names are as the experts gave them, no
 
 **Diagnosing "nobody picks up / nobody replies"** (Saad): either you know who to call but the numbers are wrong (a data problem: change provider) or you cannot find the right people at all (a targeting problem: go back to the narrowing ladder).
 
-## 7. Testing a segment
+## 7. Clean before you send
+
+A list is not ready because it exists. Between "I have a list" and "I can send to it" sit
+verification, de-duplication and suppression. Skipping them is how a good offer gets a
+burned domain. This section is general industry practice; bounce and complaint stop-lines and
+sending limits live in the `email-deliverability` skill.
+
+**Verification result classes and what to do with each:**
+
+| Result | What it means | Action |
+|---|---|---|
+| Valid | The mail server confirmed the mailbox | Send |
+| Invalid | The mailbox does not exist | Remove; add to suppression; note the data source |
+| Catch-all (accept-all) | The domain accepts every address, so the mailbox cannot be confirmed | Run through a dedicated catch-all checker, or send in a small separate batch from low-risk inboxes and watch bounces; never at full volume |
+| Unknown | The server did not answer clearly | Treat as risky: re-verify in a few days; do not send at volume |
+| Role address (info@, sales@, support@) | A shared inbox, not a person | Remove from cold outreach |
+| Disposable or temporary | A throwaway address | Remove |
+| Known trap or abuse address | Flagged by the verifier | Remove, suppress, and question the source that supplied it |
+
+Role addresses and catch-all domains are different problems: the first is the wrong
+recipient, the second is an unconfirmable mailbox. Do not merge them in reporting.
+
+**How fast data decays.** The Sell Better panel cites about 30% of contact data going stale
+each year: people change jobs, companies rename domains, titles shift. That is a few percent a
+month, so re-verify anything not verified in the last 30 days before a send, and treat a list
+bought or exported more than a quarter ago as unverified.
+
+**Hygiene calendar** (default; tighten for high volume):
+
+| When | What |
+|---|---|
+| Before every campaign | Verify every address; de-duplicate; check against the master suppression list; cap contacts per company (about 3); remove junk titles (intern, student, retired) and broken names |
+| Same day, every day | Hard bounces removed and suppressed; unsubscribes and "stop" replies suppressed across every campaign and tool |
+| Weekly | Soft bounces retried a few times, then treated as hard; bounce counts reviewed by data source |
+| Monthly | Re-verify catch-all, unknown and anything older than 30 days; re-check job changes on active sequences |
+| Quarterly | Refresh titles and companies; purge contacts with no engagement in the last two quarters from active sequences; re-check closed-lost and disqualified accounts for "grew into ICP" |
+| Yearly | Compare data providers on bounce rate and accuracy; drop the worst |
+
+**De-duplication keys, most reliable first:**
+1. Email address (lowercased, trimmed)
+2. LinkedIn profile URL (normalised: no tracking parameters, no trailing slash)
+3. Full name plus company root domain
+4. Phone number in international format
+5. Name plus title plus location, as a last resort only, with a human check
+
+For companies, de-duplicate on the root domain, not the company name ("Acme" and "Acme
+Holdings, Inc." are the same account). When merging, keep the most recently verified record and
+one owner per person.
+
+**Master suppression list.** One list, checked before every launch in every tool:
+
+| Category | How long |
+|---|---|
+| Unsubscribed, objected, or asked not to be contacted | Permanently |
+| Hard bounced | Until a new, verified address exists |
+| Replied "not interested" | A set period, e.g. 6–12 months, then only with a new reason |
+| Current customers | Always (route to the account owner instead) |
+| Open opportunities | While open (route to the deal owner) |
+| Competitors, partners, investors | Always, unless the user decides otherwise |
+| Contacted in the last 6–8 weeks | Until the recycle date (Murray's 6–8 weeks) |
+
+Keep only what is needed to recognise the person (usually the email address or a hash of it,
+plus the reason and date). The UK regulator (ICO) says keeping a suppression list after an
+objection is not itself direct marketing; it is how you honour the objection, so suppress
+rather than delete. Not legal advice; check your own counsel for your jurisdictions.
+
+**Enrichment order that saves credits:**
+1. De-duplicate and suppress first (free).
+2. Apply hard ICP filters on company data, most selective filter first (cheap).
+3. Find contacts only at companies that passed.
+4. Enrich only rows missing the field you need.
+5. Verify emails only on rows that have one.
+6. Run AI research only on verified, in-ICP rows (`prospect-research`).
+7. Buy phone numbers last, only for the tiers you will call.
+
+Never pay to enrich a row that already failed a free check.
+
+**Clean merge fields.** Use the casual company name ("Acme", not "Acme Holdings, Inc."),
+fix all-caps names, and remove first names that are really initials or role words ("Info",
+"Admin"). A broken merge field reads as automation in the first word.
+
+## 8. Testing a segment
 
 Run each new segment as an experiment:
 
@@ -130,3 +224,9 @@ Product: a scheduling SaaS for multi-location physiotherapy clinics.
 - Not buying now: groups under 3 locations (owner does it by hand); groups over 50 (enterprise practice-management suite already includes scheduling).
 - Segment score: pain 4, money 4, growth 4, size 3, reach 4, fit 5 = 24/30.
 - Lists: "Ops Director, physio groups 5–25 sites, opened a site in last 6 months" (about 100); "Clinic manager, same groups" (about 100); Tier 3 test list: dental groups of the same size.
+
+## Sources
+
+Checked 3 December 2026.
+- ICO, "Respect people's preferences" (direct marketing guidance, suppression lists): https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/respect-peoples-preferences
+- ICO, Direct marketing checklist: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-checklist/

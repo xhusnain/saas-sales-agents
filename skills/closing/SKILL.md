@@ -1,30 +1,48 @@
 ---
 name: closing
-description: Gets B2B and SaaS deals from "this looks good" to signature. It picks the right close for the deal's shape (one-call close, decision call, or a multi-stakeholder process), scripts how to present price and proposals live, writes the ask and the commitment check, handles discount requests and negotiation by trading rather than giving, and builds mutual action plans, champion kits and approval paths for deals with procurement, legal and several decision makers. Use it when a user types things like "how do I close this deal", "help me present pricing", "they asked for a discount", "write the proposal walkthrough", "build a mutual action plan", "path to signature", "they want 20% off", "procurement is involved", "the deal stalled after the proposal", "how do I ask for the sale", "negotiate the contract", or "get the economic buyer to sign".
+description: 'Use whenever a B2B or SaaS deal is near a decision: pricing, discounts, proposals, quotes, ROI or business cases, negotiation, procurement or legal redlines, contract terms, or ''how do I get this signed''. Gives negotiation prep (walk-away, trades, counters to buyer tactics), discount-to-margin maths, approval levels, proposal and business-case templates and a dated path to signature. Use even for one quick pricing question. For deal health, see deal-review.'
 ---
 
 # Closing
 
-Closing is not a line at the end of a call. It is getting a clear commitment to the next step, and the last of those steps is a signature. The decision is mostly made in discovery (Miner); the close is where you ask for it, price it with confidence, and remove what is left in the way. This skill decides which kind of close a deal needs, writes the words for the price, the ask and the negotiation, and for larger deals lays out the dated path to signature with every stakeholder on it.
+Closing is not a line at the end of a call. It is getting a clear commitment to the next step, and the last of those steps is a signature. The decision is mostly made in discovery (Miner); the close is where you ask for it, price it with confidence, and remove what is left in the way. This skill decides which kind of close a deal needs, writes the words for the price, the ask and the negotiation, prepares the numbers behind them (margin, business case, proposal, contract terms), and for larger deals lays out the dated path to signature with every stakeholder on it.
+
+Before starting: read .agents/sales-context.md if it exists, and follow ${CLAUDE_PLUGIN_ROOT}/skills/sales-team/references/working-rules.md.
 
 ## How to use this skill
 
-**Inputs to collect (ask only for what is missing):**
+**Inputs to collect (ask only for what `.agents/sales-context.md` and the pasted material do not already answer):**
 1. Deal shape: product, price or quote, contract length, number of users or units, segment (self-serve, SMB, mid-market, enterprise).
 2. What discovery established: the buyer's problem in their words, its cost, their goal, why now, the date that matters to them.
 3. People: who is on the calls, who signs, who else has a say (finance, IT/security, legal, procurement, end users), who is the champion.
 4. Process: how they buy software, approval thresholds, budget timing, legal and security steps, any competitor in the deal.
 5. Where it stands now and the exact words of any pushback.
+6. For discounts and terms: list price, gross margin or cost to serve, your discount policy and approval levels (from sales-context if recorded).
 
 **Steps:**
 1. Classify the close with the table in section 1.
 2. Check readiness (section 2). If a gate is open, the output is the work to close it, not a closing line.
-3. Write what the user asked for: price presentation, the ask, a negotiation reply, a proposal walkthrough, or a mutual action plan.
+3. Write what the user asked for, using the reference that fits:
+
+| Request | Read |
+|---|---|
+| Present price, packages, a discount or "best price" reply | `references/pricing-and-negotiation.md` |
+| Prepare for a negotiation or procurement round; a buyer tactic to counter | `references/negotiation-prep.md` |
+| Can I give this discount? What does it cost? Who approves? Redlines | `references/contract-terms.md` + `scripts/deal_margin.py` |
+| ROI, business case, "the CFO wants numbers", TCO | `references/business-case.md` |
+| Write or send a proposal, quote or SOW; proposal gone quiet | `references/proposal-template.md` |
+| Mid-market or enterprise path to signature, champion kit, absent decision maker | `references/mutual-action-plan.md` |
+
 4. Add the next step with a date, and the fallback if the buyer does not decide.
 
 **Output formats:**
 - *Call close script:* recap → price → silence → ask → commitment check → next step, as short spoken lines with [placeholders].
 - *Negotiation reply:* their ask, what it really means, your trade, exact wording, your walk-away line.
+- *Negotiation prep:* the prep sheet, the trades with each give priced, the three tactics most likely in this deal with counters, and the walk-away line (`references/negotiation-prep.md`).
+- *Deal-desk check:* recommendation for a named approver, effective discount including terms, margin after, trade received, risky terms with counters (`references/contract-terms.md` §4). Run the script for the numbers:
+  `python3 ${CLAUDE_PLUGIN_ROOT}/skills/closing/scripts/deal_margin.py --list-price 48000 --discount 20 --gross-margin 80 --term-years 2 --billing quarterly --payment-days 60`
+- *Business case or ROI one-pager:* every input labelled by source, conservative case first, a sensitivity line (`references/business-case.md` §4).
+- *Proposal:* the structure and the dated signature follow-up ladder in `references/proposal-template.md`.
 - *Mutual action plan:* the table in `references/mutual-action-plan.md`, with dates working back from the buyer's go-live date.
 
 ## The method
@@ -83,7 +101,11 @@ Pick one; do not stack them.
 - "If we solve price, is everything else agreed?" before any concession (Saad). If not, a discount gains nothing.
 - Never negotiate with someone who cannot sign (Murray).
 - Qualify out of an unbridgeable gap, calmly, with their own numbers (Finch).
-Scripts: `references/pricing-and-negotiation.md`.
+- Prepare before the call: both sides' alternatives, your walk-away point (set from your alternative, not your margin), and the give-get list with each give priced. If their alternative is stronger than yours, add value or lower their risk; do not lead with price.
+- Show what the discount really costs: with a fixed cost to serve, the share of margin removed is discount ÷ gross margin (20% off at 80% margin removes 25% of margin dollars). Payment terms, monthly billing and free months are discounts too; `scripts/deal_margin.py` adds them up.
+- Every concession is conditional ("if you…, then we can…"), smaller than the last, one per email, and written on the order form.
+- The deal-desk answer is a recommendation and the name of who approves it, never "approved".
+Scripts: `references/pricing-and-negotiation.md`. Prep sheet and tactic counters: `references/negotiation-prep.md`. Margin, approvals and risky terms: `references/contract-terms.md`.
 
 ### 7. Multi-stakeholder deals
 - Hormozi: about eight times in ten a long B2B cycle is the same pitch given up the chain, each person championing you to the next; in the other two, different people need different conversations. Script both.
@@ -92,8 +114,20 @@ Scripts: `references/pricing-and-negotiation.md`.
 - Speak to each level in its own terms: users on workflow, managers on output, executives on return, risk and strategy (Finch).
 - Know the approval thresholds and shape the first deal to fit under one when it helps (Finch).
 - Run security, legal and procurement in parallel with evaluation, not after it (Murray).
+- Give the champion a business case built from their numbers that survives being forwarded to a CFO who never met you (`references/business-case.md`).
 - Fisher: find out what each person is measured on; a VP's real priority is what their own boss cares about.
-Full plan: `references/mutual-action-plan.md`.
+Full plan: `references/mutual-action-plan.md`. Stakeholder map: use the one in the `deal-review` skill.
+
+**What usually adds weeks, and the fix** (general practice):
+
+| Adds time | Fix |
+|---|---|
+| Security review started after the evaluation | Start it during evaluation, from a ready security pack |
+| Legal redlines started after price is agreed | Send your standard paper and DPA with the proposal; run legal beside procurement |
+| Repeat demos for each new stakeholder | Record the first; give the champion a short version; bring the new person to one tailored session |
+| Budget approval nobody mapped | Ask about approval thresholds and budget timing in discovery |
+| Pilot with no end date or criteria | One use case, written success criteria, end date, decision meeting booked at the start |
+| Price surprise in the written proposal | Discuss price out loud before writing it down |
 
 ### 8. After the signature
 Start onboarding fast (Hormozi: quick delivery prevents cold feet). Log what you promised for the delivery team. Ask for a referral or introduction at the first clear result (Martell, Elliott), and start expansion conversations early rather than waiting (Finch: month two, not month five).
@@ -114,6 +148,11 @@ Start onboarding fast (Hormozi: quick delivery prevents cold feet). Log what you
 | Looking too eager (fast talk, constant availability, everything included) | Slow down, run a process, hold terms (Finch's "whiz kid trap") |
 | Fake deadlines or a price that returns after the "deadline" | Only real deadlines, and keep your word (Saad) |
 | Ending a call without a booked next step | BAMFAM, always |
+| Quoting "only 20% off" without the margin math | Show margin dollars removed and the effective discount including terms |
+| Giving net 90, monthly billing and a discount separately | Price each term as a discount; trade the total |
+| A business case built on the seller's assumptions | Label every input; turn assumptions into questions for the next call |
+| Accepting uncapped liability or most-favoured pricing to win a logo | Counter with the standard position; send it to counsel |
+| Telling the buyer a concession "needs special approval" when it doesn't | Only real approvals, named honestly |
 
 ## Where the experts disagree
 
@@ -159,10 +198,25 @@ Hormozi: speed wins everywhere. Finch: speed wins early, but replying within the
 - [ ] For multi-stakeholder deals, every role in the plan has a name or is marked unknown.
 - [ ] All [placeholders] come from the user's real facts or are flagged as missing.
 - [ ] Any number cited is attributed to the person who claimed it.
+- [ ] Any discount shows its margin effect and effective discount including terms; the approver is named and nothing is called "approved".
+- [ ] Business-case inputs are labelled by source and confidence; a sensitivity line is included.
+- [ ] Contract-term advice carries "not legal advice; check your own counsel".
 
 ## References
 - `references/pricing-and-negotiation.md` — read when presenting price, building tiers, answering a discount or "best price" request, or when the price gap may be too big.
 - `references/mutual-action-plan.md` — read for mid-market and enterprise deals, deals with procurement or legal, an absent decision maker, a stalled proposal, or when the user asks for a path to signature.
+- `references/negotiation-prep.md` — read before any pricing call or procurement round: alternatives and walk-away, priced give-get list, buyer and procurement tactics with counters, quote/defer/escalate, round tracker.
+- `references/business-case.md` — read when the buyer or champion needs an ROI, business case or TCO.
+- `references/proposal-template.md` — read when a proposal, quote or SOW is owed, and for the dated signature follow-up ladder.
+- `references/contract-terms.md` — read for discount approvals, margin questions, payment terms and redlines (not legal advice).
+- `scripts/deal_margin.py` — run for effective price, margin, payback, approval band and the discount equivalent of each concession. `--help` explains the inputs; `--sample` shows a worked deal.
+
+## Related playbooks
+- `deal-review` — when the question is whether the deal is real, what is missing to close, or who is on the stakeholder map; come back here once the path is clear.
+- `objection-handling` — when the pushback is a reason not to buy (trust, timing, fit) rather than a reason to buy cheaper.
+- `competitive-selling` — when a named competitor or a cheaper rival quote is shaping the negotiation.
+- `follow-up` — when a proposal or decision date has gone quiet past the ladder in `proposal-template.md`.
+- `retention-and-expansion` — after signature: handoff, onboarding, and the renewal the contract terms set up.
 
 ## Learned from
-Alex Hormozi ($100M Sales Team and business teardown videos); Jeremy Miner (NEPQ); Tech Sales With Higher Levels (Connor Murray, Eric Finch); Saad Khaja (saadsells); Dan Martell; Andy Elliott; Scott Leese; Erik Fisher; Mark Cuban as presented by Vanessa Van Edwards.
+Alex Hormozi ($100M Sales Team and business teardown videos); Jeremy Miner (NEPQ); Tech Sales With Higher Levels (Connor Murray, Eric Finch); Saad Khaja (saadsells); Dan Martell; Andy Elliott; Scott Leese; Erik Fisher; Mark Cuban as presented by Vanessa Van Edwards. Negotiation preparation (alternatives, walk-away), business-case structure and deal-desk economics are written as general industry practice.

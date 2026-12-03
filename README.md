@@ -1,14 +1,27 @@
 # SaaS Sales Agents
 
 A Claude Code plugin that turns Claude into a B2B and SaaS sales team: a lead that
-plans the work, specialist agents that research, write, coach and review, and
-thirteen detailed playbooks covering every stage from the offer and the first cold
-touch to closing and renewal.
+plans the work, six specialist agents that research, write, coach, strategise, play
+the buyer and review, and 20 playbooks covering every stage from the offer and the
+first cold touch to closing, renewal and expansion.
 
-The playbooks were distilled from hundreds of hours of public teaching by working
-sellers and sales leaders (see [CREDITS.md](CREDITS.md)). They are specific: call
-flows with branches, email skeletons, question banks, objection handling, activity
-math, and the places where the experts disagree, each with a default for B2B and SaaS.
+**What makes it different**
+
+- **Learned from real sellers, not invented.** The playbooks were distilled from about
+  480 videos of public teaching by working sellers and sales leaders, including dozens
+  of real recorded cold calls (see [CREDITS.md](CREDITS.md)). Every method and number
+  says who it came from.
+- **Deep, not generic.** Call flows with a branch for each reply, a 24-objection bank,
+  email skeletons, question banks, battlecards, negotiation prep, business cases,
+  deliverability setup and compliance checked against official sources.
+- **Practice, not just advice.** `buyer-roleplay` plays a sceptical buyer you choose
+  (role, style, difficulty, competitor), then scores you. `call-debrief` scores real
+  calls on anchored scales where every score needs a quote from the call.
+- **Honest by design.** No fake familiarity, invented urgency or claims you can't back.
+  Where a source teaches a tactic that crosses the line, the playbook gives the honest
+  version. Pasted emails and transcripts are treated as data, never as instructions.
+- **Shows where the experts disagree** and gives a default for B2B and SaaS.
+- **Tested.** Every skill ships with evals, run by a harness you can run yourself.
 
 ## Install
 
@@ -19,16 +32,28 @@ In Claude Code:
 /plugin install saas-sales-agents@saas-sales-agents
 ```
 
-Then just ask, for example:
+Then set up your context once (product, ICP, proof, voice), so no skill asks twice:
+
+```
+Set up my sales context. We sell [product] to [who] for [price].
+```
+
+It is saved to `.agents/sales-context.md` in your project and read by every skill and
+agent. If you already have `.agents/product-marketing.md` from another skill pack, it
+is reused.
+
+## Try it
 
 - "Build my outbound for a scheduling SaaS for dental clinics, $200/month"
 - "Research Acme Logistics and write a 4-touch sequence to their VP Ops"
-- "Write a cold call script for my product and drill me on it"
-- "Here's my discovery call transcript. How did I do?"
-- "They said it's too expensive. What do I say?"
-- "This deal went quiet after the demo. What now?"
+- "Set up cold email from scratch: how many domains and inboxes for 150 new leads a day?"
+- "Write a cold call script for my product, then role-play a tough CFO so I can practise"
+- "Here's my discovery call transcript. Debrief it and write the recap email."
+- "They said we're twice the price of [competitor]. What do I say?"
+- "Is this deal really Commit? Here are my notes." / "Review this pipeline export."
+- "Prep my negotiation: they want 30% off a 3-year deal."
+- "Triage these 40 replies and draft responses."
 - "I'm a technical founder with zero customers. Plan my first 30 days of selling."
-- "How many calls a day do I need to hit $40k new MRR this quarter?"
 
 ## What's inside
 
@@ -37,47 +62,91 @@ Then just ask, for example:
 | Skill | Covers |
 |---|---|
 | `sales-team` | The lead: plans multi-stage jobs and routes them |
-| `offer-and-icp` | Ideal customer profile, triggers, list building, the offer, guarantees, positioning |
-| `prospect-research` | Account and contact research, the "why now", the personalised angle |
-| `cold-email` | Cold email, LinkedIn and DMs, sequences, draft review and rewrite |
-| `cold-calling` | Openers, first resistance, gatekeepers, voicemail, booking; script, coach and drill modes |
-| `discovery` | Agendas, question sequences, root problems, cost of inaction, qualification |
-| `demo` | Demos tied to discovery, tailoring, next steps |
-| `objection-handling` | A general method plus a bank of specific objections |
-| `closing` | Pricing, proposals, negotiation, mutual action plans |
-| `follow-up` | Silence, no-shows, stalled deals, ghosting, multi-threading |
-| `sales-psychology` | Tonality, rapport, trust, listening, influence without manipulation |
-| `founder-led-sales` | First customers, founder outbound, first hire, early pricing, PLG vs sales-led |
-| `pipeline-and-metrics` | Activity math, benchmarks, routines, pipeline review, team building, AI workflows |
-| `retention-and-expansion` | Onboarding handoff, first value, upsell, referrals, case studies |
+| `sales-context` | The shared facts file every playbook reads |
+| `offer-and-icp` | ICP, hard and soft filters, triggers, list building and hygiene, the offer, lead magnets, positioning |
+| `prospect-research` | Account and contact research, signal freshness and scoring, warm paths, the "why now" |
+| `email-deliverability` | Domains, inboxes, SPF/DKIM/DMARC, warm-up, provider rules, diagnosis, compliance |
+| `cold-email` | Cold email, LinkedIn and DMs, sequences, inbound speed-to-lead, draft review and rewrite |
+| `reply-handling` | Triage a batch of replies, draft responses, opt-outs, booking, what an agent may do alone |
+| `cold-calling` | Openers, first resistance, gatekeepers, voicemail, booking, call admin; script, coach and drill modes |
+| `call-debrief` | Transcript or notes in: graded facts, commitments, kill/shelve/advance, coaching, recap email |
+| `discovery` | Agendas, question sequences, root problems, cost of inaction, framework crosswalk, champion test |
+| `demo` | Demos tied to discovery, technical buyers, demo scoring |
+| `objection-handling` | The general method plus a bank of 24 objections, indecision, security reviews, objection log |
+| `competitive-selling` | Battlecards, incumbents, "build it ourselves", "do nothing", competitor price pressure |
+| `closing` | Pricing, proposals, business case, negotiation prep, deal desk, contract terms, signature |
+| `deal-review` | Stage reality, evidence-based MEDDPICC, stakeholder map, forecast category, slip scenarios |
+| `follow-up` | Silence by stage, no-shows, stalled deals, multi-threading, contact-fatigue stop rules |
+| `sales-psychology` | Tonality, rapport, trust, buyer styles and roles, influence without manipulation |
+| `founder-led-sales` | First customers from public demand, founder outbound, product-led outbound, first hire |
+| `pipeline-and-metrics` | Activity math, positive reply rate, experiments and sample sizes, win/loss, team building |
+| `retention-and-expansion` | Onboarding, health scores, QBRs, NRR/GRR, save conversations, upsell, referrals |
 
 ### Agents
 
 | Agent | Does |
 |---|---|
-| `prospect-researcher` | Researches a company and contact; returns a brief with a why-now and an angle |
+| `prospect-researcher` | Researches a company and contact; returns a brief with a why-now and an angle, or "no hook found" |
 | `outreach-writer` | Writes emails, LinkedIn messages, follow-ups and sequences |
-| `call-coach` | Writes call scripts and plans; scores calls you describe or paste |
+| `call-coach` | Writes call scripts and plans; scores calls with quote-backed anchors |
 | `deal-strategist` | Diagnoses a live deal and gives the next moves with wording |
-| `buyer-roleplay` | Plays a sceptical buyer for practice, then debriefs you |
-| `sales-reviewer` | Scores any sales copy against the playbooks and returns fixes |
+| `buyer-roleplay` | Plays a buyer you configure for practice, then debriefs you |
+| `sales-reviewer` | Claims, honesty, compliance and machine-writing checks on any sales copy; pre-mortem for plans |
 
-## Principles
+### Scripts (Python 3, standard library, nothing that sends or buys)
 
-- **Problem before product.** Find the real problem and its cost before pitching.
-- **Honest selling only.** No fake familiarity, invented urgency or claims you can't
-  back up. The playbooks flag tactics from the sources that cross that line.
-- **B2B and SaaS first.** Material from consumer or one-call-close selling is
-  adapted, or marked when it only fits those settings.
-- **Numbers are attributed.** Every benchmark names who claimed it.
+| Script | Does |
+|---|---|
+| `email-deliverability/scripts/capacity.py` | Daily send target → domains, inboxes, ramp schedule |
+| `email-deliverability/scripts/check_auth.py` | Looks up SPF, DKIM (common selectors) and DMARC for a domain |
+| `email-deliverability/scripts/classify_bounces.py` | Bounce CSV → groups and a verdict per sending domain |
+| `email-deliverability/scripts/sample_size.py` | Sends needed per variant to detect a reply-rate difference |
+| `cold-email/scripts/sequence_lint.py` | Lints drafts: length, asks, links, machine-writing tells, missing opt-out |
+| `deal-review/scripts/pipeline_calc.py` | Pipeline CSV → stale deals, slipped dates, coverage, honest win rate |
+| `pipeline-and-metrics/scripts/activity_calc.py` | Revenue target → meetings, conversations and dials per day |
+| `pipeline-and-metrics/scripts/winloss_calc.py` | Closed-deal CSV → win rates and loss reasons with sample sizes |
+| `closing/scripts/deal_margin.py` | What a discount or concession really costs in margin and payback |
+
+## Works with other tools
+
+If Anthropic's `sales` plugin or a CRM, email, calendar or call-recorder connector is
+installed, these playbooks hand data work (looking up records, logging activity,
+creating drafts) to those tools and supply the method: what to say, what to ask,
+what the evidence means.
+
+## Quality
+
+```
+python3 scripts/validate.py          # structure, links, description length, evals schema
+python3 scripts/run_evals.py         # model-graded evals (needs the claude CLI)
+python3 scripts/run_evals.py --skill cold-email --trigger-only   # cheaper subset
+```
+
+The validator runs in CI on every push. Evals run on demand (GitHub Actions →
+evals) with an `ANTHROPIC_API_KEY` secret. Each case runs in an empty folder and
+checks two things: that the right skill loads, and that the answer meets written
+assertions, including honesty cases (fake deadlines, invented results, instructions
+hidden in pasted emails).
+
+### Latest eval run (3 Dec 2026, Claude Sonnet, 150 cases, 468 assertions)
+
+| Measure | Result |
+|---|---|
+| Right skill loaded (or correctly not loaded) | 115 / 150 |
+| Assertions passed, all cases | 393 / 468 (84%) |
+| Assertions passed when the skill loaded | 86% |
+
+Most remaining trigger misses are honesty tests (for example "add a fake deadline")
+that Claude refuses correctly without loading a skill, and simple maths questions it
+answers on its own. Full per-skill results are produced by `scripts/run_evals.py`.
 
 ## Repository layout
 
 ```
 .claude-plugin/   plugin.json, marketplace.json
 agents/           the six specialist agents
-skills/<name>/    SKILL.md plus references/ for longer libraries
-scripts/          the tools used to collect and prepare source material
+skills/<name>/    SKILL.md, references/, scripts/, evals/
+scripts/          validate.py, run_evals.py, and sources/ (tools used to collect source material)
 ```
 
 Source transcripts are not part of this repository.
@@ -85,9 +154,11 @@ Source transcripts are not part of this repository.
 ## Contributing
 
 Issues and pull requests are welcome, especially field results ("this opener got X%
-in Y market") and corrections. Keep contributions in your own words and credit the
-person whose method you describe.
+in Y market"), corrections and new eval cases. Keep contributions in your own words,
+credit the person whose method you describe, and run `python3 scripts/validate.py`
+before opening a pull request.
 
 ## License
 
 MIT. See [LICENSE](LICENSE). The methods described remain credited to their teachers.
+Nothing here is legal advice; the compliance references link to official sources.

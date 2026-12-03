@@ -1,27 +1,36 @@
 ---
 name: pipeline-and-metrics
-description: Turns a revenue target into the daily activity that produces it, diagnoses which funnel stage is leaking and what fixes it, sets daily and weekly routines for SDRs, AEs and founders, runs honest pipeline reviews and forecasts, and builds and coaches a sales team (hiring, ramp, compensation, scorecards, call reviews, AI in the rep's workflow). Use it when someone asks "how many calls do I need to hit my number", "work backwards from my quota", "how many meetings a week do I need", "what should my daily routine be", "my reply rate is fine but nobody books", "review my pipeline", "is my forecast realistic", "how much pipeline do I need", "build me a sales scorecard", "how do I run a 1:1 with my rep", "how do I review sales calls", "when should I hire my first rep", "how should I pay SDRs", "my new reps aren't ramping", or "how should my reps use AI".
+description: 'Use whenever the user wants a sales calculation or metric across deals: how many calls, emails or meetings a day to hit a quota or revenue target, stage-to-stage conversion, reply rate vs positive reply rate, how many sends an A/B test needs or whether a result is significant, win/loss for a quarter, benchmarks, routines, or hiring and coaching reps. Shows the arithmetic, attributes every benchmark and never invents averages. For one deal or a pipeline export, see deal-review.'
 ---
 
 # Pipeline and metrics
 
 Sales becomes arithmetic once you know your ratios. This skill works back from a revenue
 number to deals, opportunities, meetings, conversations and dials or emails per day; finds
-the stage where the funnel leaks and the one behaviour that fixes it; sets the routine that
-keeps the activity happening; keeps pipeline reviews and forecasts honest; and, for anyone
-managing or hiring, covers how to build, pay, ramp and coach a team. Default context is B2B
-SaaS sold by SDRs, AEs or a founder.
+the stage where the funnel leaks and the one behaviour that fixes it; measures outbound on
+positive replies and tests changes with sample sizes that can actually prove something;
+learns from closed deals through win/loss review; sets the routine that keeps the activity
+happening; and, for anyone managing or hiring, covers how to build, pay, ramp and coach a
+team. Reviewing specific deals, pipeline flags and forecast categories live in
+`deal-review`. Default context is B2B SaaS sold by SDRs, AEs or a founder.
+
+Before starting: read .agents/sales-context.md if it exists, and follow
+${CLAUDE_PLUGIN_ROOT}/skills/sales-team/references/working-rules.md.
 
 ## How to use this skill
 
+0. **Read `.agents/sales-context.md`** if it exists (it may hold deal size, win rate,
+   channels and past learnings) and anything the user pasted. Ask only for what is missing.
 1. **Find the job.** Pick one: (a) activity plan from a target, (b) funnel diagnosis, (c)
-   routine design, (d) pipeline review or forecast, (e) team building or coaching, (f) AI
-   workflow for reps. Most requests are (a) or (b); do those first if unclear.
+   outbound measurement and testing, (d) win/loss review across closed deals, (e) routine
+   design, (f) team building or coaching, (g) AI workflow for reps. Most requests are (a)
+   or (b); do those first if unclear. "Review my pipeline", "is my forecast realistic",
+   "is this deal real" and "what if this deal slips" go to `deal-review`.
 2. **Ask only for what is missing.** For (a): target revenue and period, average deal size,
    win rate, meeting-to-opportunity rate, show rate, set rate and connect rate (phone) or reply
    and reply-to-meeting rates (email), channel split, selling days. For (b): the last 30+ days
-   of counts at each stage. For (d): the deal list with stage, value, last contact, next step
-   and close date. If the user has no rates yet, use the planning defaults in the method below,
+   of counts at each stage. For (c): prospects contacted, replies by class, sends per variant.
+   For (d): a closed-deals export with outcome, amount, dates, last stage and reason. If the user has no rates yet, use the planning defaults in the method below,
    label them as placeholders, and tell them to replace them after 30 days of tracking.
 3. **Run the method** for that job (sections below). For (a), run the calculator in
    `scripts/activity_calc.py` or do the same steps by hand, and always show the table.
@@ -53,9 +62,10 @@ Then three checks:
   notes a day; Murray says 100+ emails a day including follow-ups is possible with segment-level
   templates; Hormozi's closers do a 50-dial outbound block. If one person cannot do it, the plan
   needs more people, better rates or a larger deal size.
-- **Coverage.** Opportunities x deal size should be at least 4x the target (Erik Fisher's rule:
-  below 4x pipeline, steady attainment is unlikely). If the conversion maths creates less, the
-  win rate is probably optimistic.
+- **Coverage.** Opportunities x deal size should be at least 1 ÷ win rate times the target
+  (25% win rate needs about 4x). Erik Fisher's personal rule is 4x self-sourced pipeline: below
+  it, steady attainment is unlikely. If the conversion maths creates less, the win rate is
+  probably optimistic. Live coverage from a CRM export: `deal-review`'s `pipeline_calc.py`.
 - **Lag.** Activity this month closes after one sales cycle. If the cycle is 90 days, today's
   dials pay next quarter; plan the ramp accordingly.
 
@@ -97,8 +107,8 @@ at a time against a baseline (Finch: reps who change everything every week learn
 | Low connect rate | system, not rep: bad numbers, wrong hours, stale lists, slow speed to lead | Find the hours people answer; dial in sprints there; audit data |
 | Connects that die in 30 seconds | weak opener, no clear ask, first objection unhandled | Game-tape the first 30 seconds of 10–30 calls; drill the ask and "I'm busy" |
 | Conversations but no meetings | no clear desired state or no obstacle surfaced | Find the moment on tape; drill drawing out the goal and "what's in the way?" |
-| Low email open rate | subject line, preview text, follow-up spacing | Change one element; follow up within 48 hours |
-| Opens but no replies | passive language, weak interest-based CTA | Direct ask; cut "if you're interested" |
+| Few replies of any kind | deliverability first, then list, then subject and opener (open rates are unreliable, so do not diagnose from them) | Check inbox placement and bounces (`email-deliverability`); then test the list; follow up within 48 hours |
+| Replies, but few positive | wrong persona or offer, passive language, weak interest-based CTA | Test the list and offer first; direct ask; cut "if you're interested" |
 | Replies but no meetings | the "why you" paragraph names the wrong priorities | Rewrite the priorities for that persona |
 | Meetings booked, few show | weak qualification, long gap to the meeting, bad slot | Book same or next day; confirm; qualify on the set call |
 | Meetings held, few opportunities | list and account qualification | Tighten persona and account criteria |
@@ -106,6 +116,29 @@ at a time against a baseline (Finch: reps who change everything every week learn
 | Right people show and do not buy | offer, readiness, or skill | Fix the offer first; then trace intro, discovery, pitch or close on tape |
 
 Full metric to root cause to drill tables, for SDRs and closers: `references/benchmarks-and-diagnostics.md`.
+
+### Per-stage conversion: find the pair that leaks
+
+Compute conversion for each pair of adjacent stages over the same cohort (deals that
+entered stage A in a period, and how many reached stage B), never from where today's open
+deals happen to sit. Compare each with your own 30-day or quarterly baseline, not with
+someone else's absolute numbers.
+
+| Stage pair below baseline | Usually points to | Look at |
+|---|---|---|
+| Prospects contacted → positive reply | list, offer, deliverability | section 4; `cold-email`; `email-deliverability` |
+| Dial → conversation | data quality, calling window | when people answer; number quality |
+| Conversation → meeting | opener, value statement, the ask | first 30 seconds on tape; the ask |
+| Positive reply → meeting booked | response speed, CTA, qualification | reply time (minutes, not hours); one clear time offer |
+| Meeting booked → held | booking lag, no confirmation, weak reason to attend | book within days; confirm; agenda in the invite |
+| Meeting held → qualified opportunity | list and account fit, discovery depth | ICP criteria; `discovery` exit criteria |
+| Qualified → evaluation | no dated next step, long gaps between meetings | BAMFAM; meeting gaps |
+| Evaluation → proposal | demo not tied to their stated needs; decision maker absent | `demo`; who attended |
+| Proposal → won | price surprise, procurement not foreseen, champion not mobilised | `closing`; `deal-review` champion test |
+| Any late stage → no decision | no compelling event, cost of inaction never established | win/loss (section 5) |
+
+Leak alerts worth automating (from Saad's published CRM spec): booking lag over 4 days,
+follow-ups untouched for 7+ days, signed orders unpaid for 14+ days.
 
 Two rules from the notes:
 - **Fix the system before the person.** Saad: lifting first-touch alone (enquiries actually
@@ -142,49 +175,74 @@ only when the pipeline is empty keeps you desperate (Saad).
 framework and keep the hours for big ones (Finch, Murray). In a new territory start closest to
 the money: renewals due this year, open opportunities, installed base, then net-new (Murray).
 
-## 4. Pipeline review
+## 4. Measuring and testing outbound
 
-Run it per deal, not per total. Hormozi calls the daily version "looking for dead bodies": open
-each opportunity and ask what happened, when was the last contact, what is the next step, and
-check the stage against the evidence (read the actual emails and texts).
+**Headline metric: positive reply rate** = positive replies ÷ prospects contacted, scoring
+only each prospect's first reply, with out-of-office and bounces excluded. Opens are not a
+metric any more (Apple's Mail Privacy Protection hides whether an email was opened), and
+total reply rate mixes "yes, Tuesday" with "remove me": 1% replies at 70% positive (0.7%)
+beats 5% at 10% positive (0.5%). Track unsubscribe and hostile-reply rates beside it as risk
+metrics, and judge campaigns finally on meetings held and qualified opportunities per 1,000
+prospects. Any benchmark is someone's: one agency's playbook calls 1% positive good and 2%
+great; your own three-week baseline wins.
 
-For each deal, answer:
-1. **Next step:** is there a dated meeting on both calendars? No date means it is not a stage,
-   it is a hope (BAMFAM: book a meeting from a meeting).
-2. **Evidence for the stage:** what did the buyer do (not say) that puts it here?
-3. **Gaps:** what do we not know yet? Fisher runs a MEDDPICC gap check daily: what do I know,
-   what do I not know, what must I find out, where am I weak.
-4. **Threading:** how many people are engaged, at what levels? One champion is not a deal
-   (Fisher; Finch's lost $500k deal had three teams agreeing and a director who had never felt
-   the problem).
-5. **Origin of the metric:** where did the buyer's target number come from, and who owns it?
-   (Finch: "where did that number come from?" exposed a goal nobody senior owned.)
-6. **Owner and next action:** every stalled deal leaves the review with a named owner and a dated
-   action.
+**Experiments.** Baseline first (one campaign, about three weeks), then one variable at a
+time in priority order: list, offer, subject, opener, call to action, timing, length. Write
+the hypothesis, what is held constant, and the win / lose / inconclusive thresholds before
+launch; run both arms on the same days; read the result on the date set.
 
-Hunt list in order (Hormozi's priority list, adapted): booked first meetings not yet held; deals
-with a next meeting booked; showed-and-did-not-buy, no-shows and "not now" from the last 60 days,
-newest first; referrals at every level.
+**Sample size per arm** (two-sided 95%, 80% power, two-proportion test; our calculation,
+checked against a published formula):
 
-Leak alerts worth automating (from Saad's published CRM spec): booking lag over 4 days, follow-ups
-untouched for 7+ days, deposits or signed orders unpaid for 14+ days.
+| Baseline | Detect | Prospects per arm |
+|---|---|---|
+| 1% | 1.5% | ~7,750 |
+| 1% | 2% | ~2,300 |
+| 2% | 4% | ~1,150 |
+| 3% | 6% | ~750 |
+| 5% | 10% | ~440 |
 
-## 5. Forecasting honestly
+So "500 per variant" cannot detect 1% vs 2%. At founder volume, test bold changes (offer,
+angle, persona), not word swaps, and read the content of replies. Zero replies in 150 sends
+happens about 22% of the time even when the true rate is 1%. Full template, reply classes,
+day-21 campaign review, call-opener tests and the formula:
+`references/experiment-design.md`.
 
-The notes say little about formal forecasting; these rules are assembled from what they do say.
-- **Build the forecast from stage evidence, not from hope.** Saad's projection: meetings scheduled
-  x show rate x offer rate x close rate x average deal size, in best, expected and worst cases.
-- **Questions that make a forecast call go well are not progress** (Finch). A deal is forecastable
-  when the decision process, the economic buyer and a dated next step are known.
-- **Disqualify out loud.** Saad: real discovery disqualifies 30–40% of the pipeline; a closer who
-  disqualifies nobody is not doing discovery. Removing dead deals is a good forecast, not a bad week.
-- **Protect your internal credibility.** Finch and Murray both describe specialists working
-  weekends on forecast deals that were never qualified; it costs you the next deal's support.
-- **Variance is real.** Finch: 2–4 bad months at a good company in a fair territory can be variance;
-  compare with peers using data before blaming yourself or the company. Murray: managers ask "would
-  anyone else get a different result in this territory?"
-- **Seasonality.** Finch: late November to New Year and the US 4 July week are the slowest; deals one
-  or two months old pause in December. Q1 brings job changes and budgets (Sell Better).
+## 5. Learning from closed deals (win/loss)
+
+Run monthly or quarterly across closed deals, and after any big or surprising result.
+- **Four outcomes:** won, lost to a rival, lost for no fit, and **no decision**, which is kept
+  apart because doing nothing is often the biggest competitor and has a different fix.
+- **Evidence rule:** one primary reason per deal, with a quote or event, its source and a
+  confidence tag. CRM reasons are rep-entered and skew to "price" and "timing"; re-read those
+  through `objection-handling`'s diagnosis before believing them.
+- **Counts always with n:** "6 of 9 losses to Rival A", never "most". Under about 5 deals is a
+  signal to watch; under about 10 in a cut is an anecdote. Win rate comes from closed deals
+  only, shown with and without no decision.
+- **Link each loss to the stage exit that should have caught it** (stage model in
+  `deal-review`), and turn patterns into changes in `objection-handling`, `offer-and-icp`,
+  `discovery` and `competitive-selling`.
+- **Interview buyers** 2–4 weeks after the decision, by someone other than the rep, as
+  learning not selling. Fisher's rep-level loss review: were the right relationships in place,
+  was there one we did not know about, was there enough other pipeline?
+
+Script: `python3 scripts/winloss_calc.py closed.csv --by "Segment,Lead Source,Competitor"`
+prints the outcome split, win rate by each cut with n (and an anecdote label), where losses
+ended, median cycle and amount for wins vs losses, and reason counts. Method, interview guide,
+pattern-to-action map and report formats: `references/win-loss.md`.
+
+### Pipeline reviews and forecasts moved to `deal-review`
+
+Per-deal inspection (Hormozi's "looking for dead bodies": open each deal, read the emails,
+check the stage against what the buyer did), stage exit criteria, flags, forecast categories,
+slip scenarios and the forecast-call narrative are in `deal-review`, with
+`deal-review/scripts/pipeline_calc.py` for CSV exports. What stays here is the activity side: Hormozi's
+hunt list (booked first meetings not yet held; deals with a next meeting; showed-and-did-not-buy,
+no-shows and "not now" from the last 60 days, newest first; referrals) and two planning facts.
+- **Variance is real.** Finch: 2–4 bad months at a good company in a fair territory can be
+  variance; compare with peers before blaming yourself or the company.
+- **Seasonality.** Finch: late November to New Year and the US 4 July week are the slowest;
+  deals one or two months old pause in December. Q1 brings job changes and budgets (Sell Better).
 
 ## 6. Building and coaching a team
 
@@ -232,7 +290,11 @@ customer material.
 | Optimising for meetings, not revenue | Sell Better (Buckley): a record 56-meeting month converted little; track meeting-to-opportunity and deal size per rep |
 | Coaching ten things after a bad call | Pick the one stage that failed; drill it until fixed |
 | Hiring a rep to "figure out sales" | Prove the motion yourself first |
-| Forecasting a deal because the champion is enthusiastic | Require economic buyer, decision process and a dated next step |
+| Forecasting a deal because the champion is enthusiastic | Use `deal-review`: categories are set by buyer evidence, not enthusiasm |
+| Calling an A/B winner on a few hundred sends | Check the sample-size table; at low volume test only bold changes |
+| Judging email on open rate | Positive reply rate per prospect, with unsubscribe and hostile rates as guardrails |
+| Win rate that includes open deals | Closed deals only, with n, shown with and without no decision |
+| Accepting "price" as the loss reason | One primary reason per deal with a quote and source; re-read price and timing |
 
 ## Where the experts disagree
 
@@ -250,17 +312,32 @@ customer material.
 
 - [ ] Every number is either the user's own or labelled with whose claim it is.
 - [ ] The calculator table shows each stage, the rate used and the per-day figure.
-- [ ] Capacity and 4x coverage were checked, and an impossible plan is called impossible.
+- [ ] Capacity and coverage (1 ÷ win rate, or Fisher's 4x) were checked, and an impossible plan is called impossible.
 - [ ] Sales-cycle lag is mentioned when the period is shorter than the cycle.
 - [ ] The diagnosis names one stage to fix first and one drill, not a list of ten.
 - [ ] Routines fit the role (SDR, AE, founder, manager) and the user's calendar.
-- [ ] Pipeline review gives each stalled deal an owner and a dated action.
+- [ ] Outbound is judged on positive reply rate; any test result states n per arm and whether the sample could detect the difference.
+- [ ] Win/loss counts are "x of n", no decision is its own outcome, small cuts are labelled anecdotes.
+- [ ] Deal-level review and forecast questions were handed to `deal-review`.
 - [ ] No tactic depends on deception or pressure; consumer-only tactics are flagged.
 - [ ] No company names of the user's own; examples use placeholders.
+
+## Related playbooks
+
+- `deal-review`: one deal or a pipeline export: stage-reality check, qualification,
+  forecast categories, slip scenarios, `pipeline_calc.py`. Hand off for "review my
+  pipeline", "is my forecast realistic" or any named deal.
+- `cold-email`: when the funnel diagnosis or a test points at the list, offer or copy.
+- `email-deliverability`: when replies of every kind drop, before blaming the copy.
+- `offer-and-icp`: when win/loss shows the losses cluster in a segment or against the
+  same alternative.
+- `objection-handling`: when one objection appears in about half of losses or more.
 
 ## Learned from
 
 Alex Hormozi ($100M Sales Team and Scale or Fail); Connor Murray and Eric Finch (Tech Sales With
 Higher Levels), with guests Kris Rudeegraap and several over-quota SDRs and AEs; Saad Khaja
 (saadsells); Erik Fisher, Scott Leese, Dan Martell, Andy Elliott (expert interviews); Jeremy Miner
-(NEPQ); Sell Better (Daily Sales Show) reps.
+(NEPQ); Sell Better (Daily Sales Show) reps. The experiment template, reply classes, per-stage diagnosis and win/loss
+method are general B2B practice in our own words; the sample-size table is our own
+calculation (sources in `references/experiment-design.md`).

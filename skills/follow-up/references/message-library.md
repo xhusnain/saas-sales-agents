@@ -186,3 +186,68 @@ Three allowed forms (Saad): proof, relevance, binary.
 | Partner rep (cloud or platform vendor) | "Are you aware [account] is evaluating [project]? I'm working with [role] there. Here's my plan for the next two months. What information can I get you that you haven't been able to get?" | Finch |
 
 Every message is different per role. Ask what each person is measured, promoted or fired on, and write to that (Harini, Aitken).
+
+---
+
+## L. After a proposal: dated ladder
+
+Day 0 is the day the proposal is walked through live and sent. Each touch has a different purpose; stop the moment they reply and answer what they said. Full wording, and the proposal itself, are in `skills/closing/references/proposal-template.md` §5.
+
+| Day | Channel | Purpose |
+|---|---|---|
+| 0 | Email | Confirm receipt; restate the agreed next step and date |
+| 1 | Message to the champion | Give them a forwardable one-page summary and ask what their approver will ask first |
+| 3 | Call, then short message | Answer questions; offer to join the internal review for ten minutes |
+| 5-7 | Call the champion | Check the path: legal, security, budget, anything stuck |
+| 10 | Email | A new reason: a relevant customer result, an answer to an open risk, a missing document |
+| 14 | Call, then email | Name the likely reason: price, timing or confidence (Saad) |
+| 21 | Email | Has the priority changed? Offer to close the file; then nurture (section H) |
+
+If they gave a decision date, skip the ladder and follow up the morning after that date.
+
+---
+
+## M. After a demo: dated ladder
+
+Day 0 is the demo. The goal is to keep the buyer's momentum and arm whoever has to sell it internally.
+
+| Day | Channel | Purpose | Wording (adapt) |
+|---|---|---|---|
+| 0 | Email, within a few hours | Recap in their words; confirm the booked next step | "You wanted to see [use case 1] and [use case 2]. What stood out to you was [their reaction]. Next: [step] on [date] with [attendees]." |
+| 0 | Email or message | Something to share inside | "Here's a 3-minute recording of the part on [use case] for anyone who missed it." Only if they agreed to recording |
+| 2 | Email | Answer the open question from the demo | "You asked whether [question]. Short answer: [answer]. Detail attached." |
+| 4-5 | Call the champion | How did it land with others? | "How did [colleague] react when you showed them? What did they push back on?" |
+| 7 | Email | Proof matched to their main concern | "[Peer with the same concern] and what happened in their first [period]." Real customers only |
+| 10 | Call, then email | Confirm the next step still holds; if none was booked, ask for it | "Are we still on for [step], or has the plan changed?" |
+| 14+ | Move to section F or the stall diagnosis | | |
+
+If no next step was booked on the demo call, the day-0 email asks for one with two specific times.
+
+---
+
+## N. Disqualification messages
+
+A clear, kind no saves both sides time and is often remembered when the situation changes. Each message names the reason honestly, offers something useful, and sets a re-contact trigger in your CRM. Never string along a prospect you cannot serve.
+
+| Reason | Message (adapt) | Re-contact trigger |
+|---|---|---|
+| No budget | "It sounds like the budget for this isn't there this year, and I'd rather not keep taking your time. When does planning for next year start? I'll come back a few weeks before." | A month before their planning cycle |
+| Too small or too early | "Honestly, at [current size] you'd be paying for things you won't use yet. Teams usually get real value from us around [milestone, e.g. 5 locations]. Until then, [free option or simpler tool] will serve you well." | The milestone they named |
+| Need mismatch | "From what you've described, [the need] isn't what we're built for. [Type of provider, or a named provider you genuinely recommend] would fit better." | Only if their need changes |
+| Industry or region we don't serve | "We don't support [industry / region] today, so I won't waste your time. If that changes, I'll let you know." | Your own roadmap change |
+| Happy with a competitor, or just signed | "Sounds like [option] is working, and you've just committed. I'll check in nearer your renewal in case anything has changed." | About 90 days before their renewal |
+| Will not accept the no | "I appreciate the persistence, but it wouldn't be fair to sell you something that won't do [their goal]. [Better option] is the right call." Be firm and kind; do not reopen | None |
+| Big-name account, poor fit for this team | Disqualify this team kindly; ask whether another team or division has [the problem you do solve] | Introduction to the other team |
+
+**Optional referral ask**, a few days after a warm disqualification, only where the conversation went well: "One question: is there anyone you know who [has the problem we do solve] at a stage where we'd be a good fit?"
+
+---
+
+## O. Exit notes and re-permission
+
+| Note | When | Wording (adapt) |
+|---|---|---|
+| Stopping | After the close-out, or they asked you to stop | "I'll stop here so I'm not cluttering your inbox. If [problem] comes back up, just reply to this." After an opt-out, send nothing more. |
+| Pausing | They gave a time, or the reason has a date | "I'll leave this until [month], as you suggested, and come back then." Put it in the calendar now |
+| Slowing down | Replies getting slower and shorter | "I'll only send something when it's genuinely useful for [problem], not on a schedule. Shout if you'd rather I stop altogether." |
+| Re-permission | 60-90 days of silence in nurture | "It's been a while since we spoke about [topic]. Is it still useful for me to send the occasional [relevant thing], or would you rather I stop? Either is fine." No reply means move to slow nurture only |

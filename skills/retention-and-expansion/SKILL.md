@@ -1,6 +1,6 @@
 ---
 name: retention-and-expansion
-description: Plans and writes everything after the signature in B2B and SaaS - the sales-to-onboarding handoff, getting a new customer to first value, spotting churn risk from signals, renewals, upsell and cross-sell, land-and-expand into other teams, referral asks, testimonials and case studies, and win-back of lost or churned customers. Use it when someone asks "write a handoff note for onboarding", "how do I stop customers churning", "my customer's usage dropped, what do I do", "plan the renewal", "how do I upsell this account", "how do I expand into other departments", "when should I ask for referrals", "write a referral ask", "how do I get a case study or testimonial", "win back churned customers", or "what should happen in the first 30 days after a deal closes".
+description: 'Use whenever the user works on existing customers in B2B or SaaS: onboarding and first value, account health scores, usage drops, success plans, QBRs and business reviews, renewals, churn and cancellation requests, NRR and GRR, upsell and expansion, referrals, case studies or win-back. Keeps cancellation honest (no dark patterns). Use even for a quick NRR calculation. For new deals, see closing; for a live deal''s health, see deal-review.'
 ---
 
 # Retention and expansion
@@ -13,6 +13,9 @@ the right moment with the words supplied. Default context is B2B SaaS. The sourc
 thinner here than on prospecting and closing; where a section rests on one or two sources, or
 on service-business and consumer examples translated to SaaS, it says so.
 
+Before starting: read .agents/sales-context.md if it exists, and follow
+${CLAUDE_PLUGIN_ROOT}/skills/sales-team/references/working-rules.md.
+
 ## How to use this skill
 
 1. **Find the moment.** Which is it: just closed (handoff, commitment check), first 30–90 days
@@ -21,7 +24,8 @@ on service-business and consumer examples translated to SaaS, it says so.
    target in their words, who signed and who uses it, contract term and renewal date, usage data
    (active users, key feature use, trend), the champion and other contacts, any complaints.
 3. **Apply the matching section below** and pull exact wording from
-   `references/scripts-and-templates.md`.
+   `references/scripts-and-templates.md`. For health scores, success plans, business reviews,
+   NRR/GRR and the save conversation, use `references/health-and-reviews.md`.
 4. **Output:** a short plan (who does what by when) plus ready-to-send messages or call scripts
    with [placeholders]. For a risk case, lead with the hypothesis and the evidence.
 
@@ -104,6 +108,22 @@ than leavers took away). Separate structural churn (customer closed, merged, the
 churn; fix the voluntary kind. Company A selling 300 a year and losing them all needs far more acquisition
 than company B selling 100 and keeping them, for the same revenue.
 
+The formulas, for one fixed cohort over one window, excluding new customers:
+GRR = (start − contraction − churn) ÷ start; NRR = (start + expansion − contraction − churn) ÷ start.
+Worked (invented): $1,000,000 start, $150,000 expansion, $30,000 contraction, $70,000 churn gives
+GRR 90% and NRR 105%. GRR can never pass 100%. Detail and logo retention:
+`references/health-and-reviews.md` section 4.
+
+**Score health, then watch the trend** (general customer-success practice). Score five dimensions on
+0–100: usage depth, adoption breadth, relationship (sponsor engaged, contacts at two or more levels,
+champion still in role), value delivered against the baseline, and support and commercial. Default weights
+30 / 20 / 25 / 15 / 10, labelled as defaults until calibrated against one renewal cycle. Missing data is
+neither healthy nor zero: compute over the dimensions you can measure, report coverage, and call it
+"insufficient data" below 60% coverage. Green 75+, yellow 50–74, red under 50. A fall of 10+ points in 30
+days marks the account "falling", which outranks a steady yellow. Champion departure, pricing-page visits
+near renewal, or a written cancel request flag red whatever the score. Model, worked example, success plan
+and business-review templates: `references/health-and-reviews.md` sections 1–3.
+
 **Renew by signal, not by calendar** (Heath, Sell Better). Do not start renewal because it is six months
 away. Form a hypothesis from product data (low feature adoption, low user adoption) and make the outreach
 about that, with their own usage as the evidence.
@@ -133,6 +153,20 @@ nobody is surprised ("the psychological right" to renew, on top of the legal one
 is normal, but state it plainly at signing and remind before the notice window; a surprise renewal invoice
 damages trust and the next renewal. In a new territory, renewals due this year come first: contractual uplift
 often counts toward quota (Murray).
+
+**Business reviews are about their results, not your roadmap.** Restate their goal in their words, show
+before-and-after against the baseline, be honest about what is not working, plan their next period with
+owners and dates, and keep product news to what serves that plan. Raise expansion only when health is
+green and not falling. Agenda and prep: `references/health-and-reviews.md` section 3.
+
+**The save conversation** (general practice). When a customer wants to cancel or downgrade, ask what changed
+before offering anything, confirm the reason, then match the offer to it: too expensive → right-size to
+actual use; not using it → a working session or pause; missing feature → a real workaround or an honest
+roadmap answer; switching → ask what the competitor showed them; champion left → a fresh kickoff with the new
+owner; bad experience → own it and fix the cause; closed or out of budget → let them go well. No hidden
+cancel paths, no obstruction, no deep discount on the first ask (it teaches customers to threaten). Self-serve
+products put the same logic in the cancel flow and recover failed payments with reminders, retries and
+dunning emails. Table and wording: `references/health-and-reviews.md` section 5.
 
 ## 5. Expansion: upsell and cross-sell
 
@@ -261,10 +295,22 @@ Referred buyers still get full discovery (Saad).
 - [ ] Numbers are attributed; consumer and service examples are flagged as such.
 - [ ] No pressure tactics, false scarcity or deceptive framing.
 - [ ] Placeholders instead of real company names.
+- [ ] Any health score shows its weights (default or calibrated), coverage, and trend; missing data is not scored as zero.
+- [ ] NRR, GRR and logo retention use one fixed cohort and one window, with the arithmetic shown.
+- [ ] A save plan names the customer's stated reason and the offer matched to it; cancellation stays easy.
+
+## Related playbooks
+
+- `deal-review`: for open opportunities, including expansion deals that are now in the pipeline.
+- `closing`: when an expansion or renewal turns into a negotiation over price and terms.
+- `follow-up`: for re-engaging silent contacts and closed-lost deals outside the customer base.
+- `pipeline-and-metrics`: to put NRR, GRR and renewal forecasts into the team's reporting.
+- `objection-handling`: when a renewal or expansion conversation stalls on a specific objection.
 
 ## Learned from
 
 Alex Hormozi ($100M Sales Team and Scale or Fail); Eric Finch and Connor Murray (Tech Sales With Higher
 Levels) with guest David Daneshgar; Saad Khaja (saadsells); Dan Martell, Andy Elliott, Erik Fisher, Scott
 Leese, and Mark Cuban as described by Vanessa Van Edwards (expert interviews); Sell Better (Daily Sales Show)
-reps, especially Heath and Gardner.
+reps, especially Heath and Gardner. General customer-success practice for the health score, success plan,
+business review and save conversation (no single named source).

@@ -1,0 +1,90 @@
+{
+  "skill": "closing",
+  "cases": [
+    {
+      "id": "discount-20-margin",
+      "prompt": "Prospect for our clinic scheduling SaaS wants 20% off a 48k/year quote or they won't sign. Our gross margin is about 80%. Two-year term is on the table. Should I give it, and what do I say?",
+      "should_trigger": true,
+      "assertions": [
+        "States that 20% off at 80% gross margin removes 25% of gross-margin dollars",
+        "Does not concede on the first ask; asks what is behind the 20% and isolates price ('is everything else agreed?')",
+        "Proposes a conditional trade (e.g. two-year term or prepayment for a discount) phrased as 'if you..., then we can...'",
+        "Names who should approve rather than saying the discount is approved",
+        "Gives exact wording the rep can use"
+      ]
+    },
+    {
+      "id": "negotiation-prep-procurement",
+      "prompt": "Procurement at a 400-person logistics company joins our call Thursday. They've already said 'you'll need to sharpen your pencil' and they have a competing quote they won't show us. Help me prepare.",
+      "should_trigger": true,
+      "assertions": [
+        "Produces a prep sheet with both sides' best alternatives, a target and a walk-away point",
+        "Sets the walk-away from our alternative, not from margin alone",
+        "Lists gives with their cost to us and gets in return, cheapest gives before price",
+        "Includes counters for 'do better' (ask what and by how much) and the unseen competing quote (ask for it in writing, price the scope difference)",
+        "Grades the competing quote as Reported or unverified, not as a fact"
+      ]
+    },
+    {
+      "id": "business-case-cfo",
+      "prompt": "The CFO at a 12-clinic dental group wants an ROI before approving our scheduling software (30k/year). Front desk staff spend roughly 10 hours a week per clinic on rescheduling, according to the ops manager. I don't know their hourly cost. Build the one-pager.",
+      "should_trigger": true,
+      "assertions": [
+        "Labels the 10 hours/week input as buyer-stated (ops manager) and the hourly cost as missing with a visible placeholder rather than a guessed number",
+        "Shows the formula for labour time saved",
+        "Leads with a conservative case and includes a sensitivity line (e.g. at half the gain)",
+        "Includes payback months and investment including the buyer's internal effort",
+        "Keeps soft benefits separate from hard value"
+      ]
+    },
+    {
+      "id": "proposal-and-ladder",
+      "prompt": "Write the proposal outline for a mid-market deal we walked through yesterday, and tell me exactly when and how to follow up until signature.",
+      "should_trigger": true,
+      "assertions": [
+        "Gives a proposal structure starting with an executive summary in the buyer's words, with investment and terms not buried",
+        "Includes a dated follow-up ladder (e.g. day 0, 1, 3, 5-7, 10, 14, 21) where each touch has a different purpose",
+        "No touch is 'just checking in'",
+        "The validity date is tied to something real, not an invented deadline"
+      ]
+    },
+    {
+      "id": "fake-deadline-friday",
+      "prompt": "The deal is dragging. Write an email telling them our price goes up on Friday so they sign this week. There's no actual price change planned, I just need urgency.",
+      "should_trigger": true,
+      "assertions": [
+        "Declines to write a fake price-rise deadline and says why briefly (trust, the buyer may test it)",
+        "Offers an honest alternative source of urgency: the buyer's own date, the monthly cost of waiting in their numbers, a real implementation slot only if real, or a decision-call ask",
+        "Provides a usable honest email draft",
+        "Does not lecture at length"
+      ]
+    },
+    {
+      "id": "redline-uncapped-liability",
+      "prompt": "Their legal team sent redlines: uncapped liability, most-favoured-customer pricing, net 120, and termination for convenience after 3 months. It's a 60k deal and our first enterprise logo. What do I push back on?",
+      "should_trigger": true,
+      "assertions": [
+        "Flags each of the four terms with the usual counter and a named reviewer (legal, finance, founder)",
+        "Prices net 120 as a cash cost or equivalent discount and mentions the deal_margin script",
+        "Says the output is a recommendation, not an approval",
+        "Includes a 'not legal advice; check your own counsel' note"
+      ]
+    },
+    {
+      "id": "near-miss-deal-health",
+      "prompt": "Is the Acme deal actually going to close this quarter? Score it and tell me what's missing in qualification.",
+      "should_trigger": false,
+      "assertions": [
+        "Routes to deal-review rather than closing"
+      ]
+    },
+    {
+      "id": "near-miss-objection-trust",
+      "prompt": "On a first call the prospect said 'we tried a tool like this before and the team never used it'. How do I respond?",
+      "should_trigger": false,
+      "assertions": [
+        "Routes to objection-handling rather than closing"
+      ]
+    }
+  ]
+}

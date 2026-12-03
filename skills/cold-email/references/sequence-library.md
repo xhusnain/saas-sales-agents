@@ -90,7 +90,7 @@ Four calls, four emails (optional fifth as a close-out), four LinkedIn touches, 
 
 Rules:
 - A different message per person at the account; identical emails get compared and binned (Gardner).
-- Stay on the channel where they respond, and call on any email reply, including a negative one (Lloyd).
+- Stay on the channel where they respond, and call on any email reply, including a lukewarm or objecting one (Lloyd); never after an opt-out or an angry reply.
 - Map contacts: one level below the likely decision maker (they do the research) and one above (Gardner).
 - Murray's two-channel view is a sound minimum: phone plus email, persistent, already beats most competitors, since almost nobody follows an email with a call.
 
@@ -159,3 +159,5 @@ Before buying sequencing or enrichment tools:
 5. Stop cold sequences after about four emails. Over-following-up closes doors: Aitken had one prospect tell him to stop calling and another from the same sequence come back months later saying it was now relevant; restraint kept the second door open.
 6. Track who said "not now" and when; that list is pipeline (Harini, Buckley).
 7. Seasonality (Rivero, Anthony): January to March is peak for job changes, planning and budgets, and executives are overloaded; be brief and direct.
+8. Any reply on any channel stops every step for that person (email, calls, LinkedIn); an opt-out also stops every future sequence. Sort and answer replies with the `reply-handling` skill.
+9. Every cold email carries a plain opt-out line, and the sequence never promises to stop "if I don't hear back" while more steps are queued. Sending rules and law: `email-deliverability`.

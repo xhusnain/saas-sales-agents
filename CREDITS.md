@@ -28,5 +28,28 @@ None of these people or companies made, reviewed or endorse this plugin.
 - Scott Leese, [20 Years of No-BS SaaS Sales Advice in 7 Minutes](https://www.youtube.com/watch?v=GQA4XwSmeQg)
 - Erik Fisher, [19 Years of Sales Advice in 27 Minutes](https://www.youtube.com/watch?v=xp868G6YEic)
 
+## Frameworks referenced
+
+SPIN Selling (Neil Rackham), The Challenger Sale and The Challenger Customer (Matthew
+Dixon, Brent Adamson and co-authors), Gap Selling (Keenan), SPICED (Winning by Design),
+MEDDIC / MEDDPICC (originating at PTC), NEPQ (Jeremy Miner), and the Social Styles
+model (David Merrill and Roger Reid). Each is described in our own words with its
+authors credited in the relevant playbook.
+
+## Other open-source skill packs
+
+Before version 0.2 we studied the public sales skill collections below to find gaps
+in our coverage. No text, templates or tables were copied; where an idea shaped a
+section (for example a shared context file, evals, deliverability floors, reply
+triage), it was rewritten from scratch. Thanks to their authors:
+
+- [TheCraigHewitt/sales-skills](https://github.com/TheCraigHewitt/sales-skills) (MIT)
+- [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT)
+- [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) (MIT)
+- [growthenginenowoslawski/coldoutboundskills](https://github.com/growthenginenowoslawski/coldoutboundskills) (MIT); its positive-reply benchmarks are cited as that agency's claim
+- [mbfinotti/sales-skills](https://github.com/mbfinotti/sales-skills) (MIT)
+- Anthropic's `sales` plugin (Apache-2.0)
+- louisblythe/Sales-Skills and Cold-IQ/ColdIQ-s-GTM-Skills were reviewed for gaps only.
+
 If you are one of these creators and want a credit changed or your material
 removed, open an issue and it will be handled promptly.

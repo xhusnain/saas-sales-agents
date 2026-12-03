@@ -1,11 +1,14 @@
 ---
 name: sales-psychology
-description: Coaches the human side of B2B / SaaS selling - the seller's mindset (detachment, conviction, handling rejection), tonality and pacing, silence and listening, rapport and trust with strangers and senior buyers, status and neediness, body language on video calls, the buyer's emotions (pain, fear of change, self-protection), and persuasion principles such as MAYA, anchoring and the yes ladder - with a clear test that separates honest influence from manipulation. Use when the user says "how should I sound on calls", "I sound salesy / needy / nervous", "how do I build rapport", "how do I build trust fast", "I get nervous before big calls", "how do I handle rejection", "how do I sell to a senior executive", "review my tone", "why do prospects give me vague answers", "persuasion techniques", "is this tactic manipulative", or "body language on Zoom".
+description: 'Use whenever the user asks about the human side of selling: sounding nervous, salesy or needy, tone and pace, rapport and trust, reading a buyer''s personality or style from an email or call, adapting to a CFO, CTO, end user or procurement, preparing a role-play persona, or whether a persuasion tactic is manipulative. Gives honest influence, never pressure. For what to say to an objection, see objection-handling; for discovery questions, see discovery.'
 ---
 
 # Sales psychology
 
 Most sales advice is about what to say. This skill covers how it lands: the state the seller is in, the tone and pace that carry intent, how trust is built and lost, what the buyer is feeling, and which persuasion principles help a buyer decide well. It also draws a line. Influence helps a buyer see a true picture and act in their own interest; manipulation gets a yes they would not give with full information. The line is in section 7 and applies to every other skill in this plugin.
+
+Before starting: read .agents/sales-context.md if it exists, and follow
+${CLAUDE_PLUGIN_ROOT}/skills/sales-team/references/working-rules.md.
 
 ## How to use this skill
 
@@ -14,6 +17,7 @@ Modes:
 - **Review** a transcript or recording: tone and pace by call stage, talk-time balance, silence after questions, neediness signals, status leaks, moments where trust rose or fell. Give at most two pieces of critical feedback (Leese: more than two and people stop listening).
 - **Prepare** for a call: the tone map for each stage (section 3), a two-minute pre-call routine, the one or two status risks for this buyer.
 - **Check a tactic** against the influence/manipulation test (section 7) and propose an honest version if it fails.
+- **Adapt** to a specific buyer: their communication style and buying role (section 9 and `references/buyer-styles.md`), or set up a role-play persona with the parameter block there.
 
 Ask for: the situation (cold call, discovery, demo, negotiation), the buyer's seniority, and, where possible, a transcript or recording. Output in plain language with the exact rewritten line and the drill to practise.
 
@@ -155,6 +159,16 @@ Some of these work in one-call, owner-led or consumer sales. In B2B SaaS the buy
 - Adrenaline shows as nerves or excitement; practise the pitch on live calls until it does not (Van Edwards).
 - Watch theirs: crossed arms or looking away on a slide is a cue to stop and ask (Miner).
 
+### 9. Adapting to the buyer: style and role
+The same line lands differently on different people. Two things to adapt to, in this order:
+
+1. **Role: what their job makes them care about.** A CFO weighs cost, return and exit terms; a CTO weighs integration, security and who maintains it; an end user weighs their own day; procurement weighs process and savings; an executive sponsor weighs their boss's priorities (Fisher's self-protection point, section 6). Role drives most of the decision, so adapt to it first.
+2. **Style: how they like to communicate.** A simple four-box model from Merrill and Reid's Social Styles: driver (tells, holds feelings back: wants the conclusion first), analytical (asks, holds back: wants the method and evidence), amiable (asks, shows feelings: wants the change to feel safe for the team), expressive (tells, shows feelings: wants the vision, then needs specifics pinned down).
+
+Cautions: styles are rough heuristics, not diagnoses, and we know of no good evidence that they predict buying. Read them from behaviour on the call, never from a job title; expect people to shift under stress or in a group; adapt your own pace and format rather than labelling the person, and never put a style label in a CRM note. Using a read of someone's personality to pressure them fails the test in section 7.
+
+How to spot each style, what to do and avoid, the email shape for each, a role-by-role table (CFO, CTO, end user, procurement, security review, executive sponsor) and the parameter block for the `buyer-roleplay` agent: `references/buyer-styles.md`.
+
 ## Mistakes to avoid
 
 | Mistake | Fix |
@@ -188,9 +202,18 @@ Some of these work in one-call, owner-led or consumer sales. In B2B SaaS the buy
 - [ ] Consumer or one-call-close tactics are flagged as such
 - [ ] Numbers carry their owner (Hormozi's pause figure, Saad's 70/20/10, Finch's 30% close rate) and are not presented as benchmarks
 - [ ] No crude labels for buyers or sellers
+- [ ] Any style read is framed as a heuristic from observed behaviour, not from a title, and adapts the seller rather than labelling the buyer
 
 ## Reference files
 - `references/tonality-and-language.md`: tone map by call stage with example lines, phrase swaps (needy → certain, pushy → curious), pause markings for scripts, and practice drills. Read when reviewing a call or rewriting a script for delivery.
+- `references/buyer-styles.md`: four communication styles (how to spot, adapt, email shape, cost of misreading), adaptation by buying role, and role-play parameters. Read when preparing for a specific person or setting up a role-play.
+
+## Related playbooks
+- `objection-handling`: for the words to use when a buyer pushes back; this skill covers how to deliver them.
+- `discovery`: for what to ask; this skill covers tone, silence and listening while asking.
+- `cold-calling`: for openers and first resistance on the phone.
+- `closing`: for price delivery, negotiation and working with procurement and finance.
+- `call-debrief`: for a full review of a recorded call beyond tone and delivery.
 
 ## Learned from
-Jeremy Miner (NEPQ), Saad Khaja (saadsells), Alex Hormozi (Acquisition.com), Connor Murray and Eric Finch (Tech Sales With Higher Levels), Andy Elliott, Scott Leese, Dan Martell, Erik Fisher, Vanessa Van Edwards (Science of People, analysing Mark Cuban's pitch), Derek Thompson (Hit Makers, MAYA TEDx), Chelsea Rickman (Sell Better).
+Jeremy Miner (NEPQ), Saad Khaja (saadsells), Alex Hormozi (Acquisition.com), Connor Murray and Eric Finch (Tech Sales With Higher Levels), Andy Elliott, Scott Leese, Dan Martell, Erik Fisher, Vanessa Van Edwards (Science of People, analysing Mark Cuban's pitch), Derek Thompson (Hit Makers, MAYA TEDx), Chelsea Rickman (Sell Better). The style model in section 9 is credited to David Merrill and Roger Reid (Social Styles).

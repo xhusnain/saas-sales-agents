@@ -18,6 +18,56 @@ Saad reports a company paying for a month of such calls before launching a B2B s
 
 **Signals that validation is real:** a card, a signed contract or letter with a paid start date (Daneshgar); daily usage in the first days (Finch's team saw that people who did not use their first product daily in the first three days never did). Finch's target: 10 genuinely active users before adding features.
 
+## 1b. Find first customers from public demand signals
+
+Before the founder has a list, the internet has people already describing the problem. This
+method is general practice for pre-product-market-fit founders; it finds people by evidence of
+pain rather than by firmographics, and doubles as validation.
+
+**Step 1: write a one-paragraph product brief.** The problem, who has it, what they do about it
+today, and what you do differently. Every search and every score comes from this paragraph.
+
+**Step 2: search for five kinds of public demand:**
+
+| Bucket | What it sounds like | Where to look |
+|---|---|---|
+| Complaints | "[current tool] keeps breaking when…", 1–3 star reviews | Review sites, community forums, posts |
+| Workarounds | "we track this in a spreadsheet", "I wrote a script for it", "hired a VA to do this" | Forums, Q&A sites, code repositories |
+| Requests | "is there a tool that…", "how do you handle…" | Q&A sites, communities, feature-request boards and issue trackers of related open-source tools |
+| Switching talk | "alternatives to [tool]", "moving off [tool]" | Forums, review comparisons, social posts |
+| Timing events | A new role, a deadline, a growth spurt that makes the problem urgent | Job posts (tasks that describe the pain), launch threads, announcements |
+
+Search phrases that work: "[tool] alternative", "anyone else struggling with [task]", "how do
+you handle [task]", "we ended up building our own [thing]".
+
+**Step 3: score each person on demand fit (0–100)**, not company size (default rubric):
+
+| Factor | Points |
+|---|---|
+| Pain stated explicitly, in their own words | 0–30 |
+| Recency (this month 20, this quarter 10, older 0) | 0–20 |
+| They are the buyer or the daily user | 0–20 |
+| Their company fits the brief | 0–15 |
+| Reachable through an appropriate channel | 0–15 |
+
+Start with everyone above 60.
+
+**Step 4: keep an evidence ledger**, one row per person: the exact short quote, link, date,
+bucket, score, status. Never paraphrase a quote into something stronger than they said.
+
+**Step 5: reach out honestly.** Reference the public post plainly ("I read your post in
+[community] about [problem]"), say who you are and that you are building something for it, and
+ask a question rather than pitching. Rules:
+- Only posts made publicly under the person's own name; never private groups or scraped members-only spaces.
+- Follow each community's rules on self-promotion; answering helpfully in the thread is often better than a direct message.
+- Never pose as a fellow user, and never post fake questions or reviews to create demand.
+- Draft messages for the founder to send by hand; nothing is sent automatically.
+
+**Step 6: ship an evidence report, not just a lead list.** The top three pains with how often
+each appeared, who has them (role, company type), the words they use, and the 20 people to
+talk to first. The words go straight into the claim and outreach copy; the counts tell you
+whether the problem is real enough to build on.
+
 ## 2. The network pass (Martell)
 
 Go through contacts one at a time. For each, ask yourself: are they in the market, would they know someone who is, do they have influence with someone who is? Then send:

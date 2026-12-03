@@ -1,11 +1,14 @@
 ---
 name: demo
-description: Plans and runs B2B / SaaS demos and sales presentations that are built from discovery rather than a product tour - choosing the two or three things to show, mapping each to a problem the buyer named, telling customer stories as proof, presenting to executives and buying committees, handling questions mid-demo, and ending with a booked next step. Produces a demo plan, a talk track, a short pitch, and a post-demo check-in and next-step script. Use when the user says "prep my demo", "build a demo for [company]", "what should I show them", "turn my discovery notes into a demo plan", "how do I present to the CFO / the committee", "my demos go nowhere", "they loved the demo then went quiet", "write the pitch for the sales call", "pre-call video / VSL", or "should I give them a trial".
+description: 'Use whenever the user prepares, runs or reviews a product demo or sales presentation for a B2B or SaaS buyer: what to show, the talk track, demoing to executives, committees or technical buyers, questions or security concerns raised mid-demo, a demo requested before any discovery, trials, or scoring a demo. Builds the demo from the buyer''s problems, not a product tour. For pricing and proposals, see closing; for the discovery call itself, see discovery.'
 ---
 
 # Demo and presentation
 
 A demo is the prescription after the diagnosis. Its job is to show the buyer, in their own terms, that the problems they named in discovery go away, and to earn the next step. It is not a feature tour. The source notes say much less about demos than about discovery and closing, so this skill combines the direct demo advice with what the discovery and closing material implies (marked "implied" where that is the case).
+
+Before starting: read .agents/sales-context.md if it exists, and follow
+${CLAUDE_PLUGIN_ROOT}/skills/sales-team/references/working-rules.md.
 
 ## How to use this skill
 
@@ -20,6 +23,8 @@ Output, in this order:
 1. **Demo plan** (template below): agenda, the problems-to-features map, stories, questions to ask during, risks.
 2. **Talk track** for the opening, each segment, and the close.
 3. **Next-step script**, including the calendar ask and the follow-up email bullets.
+
+If the user asks to **score a demo** they ran, use section 11. A full worked example (discovery summary in, demo plan out) is in `references/worked-example.md`.
 
 ## The method
 
@@ -79,6 +84,12 @@ Old way versus new way (Hormozi): how most teams do it, how you do it, why yours
 - Questions you cannot answer: say so, write it down, give a date for the answer. A kept small promise builds trust (Hormozi's trust definition: rely on your word, reality does not punish them).
 - Rambling or off-track: "That's useful. Before we go there, can I show you the one piece that relates to [priority]?" (Saad).
 
+**Technical buyers and security review.** Common practice in B2B SaaS, not from our expert notes:
+- When an engineer, architect or security lead attends, ask before the demo what they need to see to be comfortable (integration, data flow, permissions, hosting). Give them their own segment or a separate technical session with a sales engineer; do not let one deep question take over the business audience's hour.
+- Security questions (certifications, data residency, SSO, penetration tests, the questionnaire) are answered only with facts the user has confirmed. Never state a certification, SLA or integration that is not confirmed in the sales context; say "I'll confirm that in writing by [date]" instead.
+- Ask early who runs security and legal review and how long it takes, and start it alongside the evaluation rather than after it. A security review started only after the verbal yes often pushes the close date by weeks.
+- For how to answer security, technical-fit and "we'd need to build an integration" objections, see the `objection-handling` skill.
+
 ### 7. Ending with a next step
 Most demos fail at the end, not the middle (implied by Murray's "no ask, zero chance" and Martell's BAMFAM). For pricing, proposals and the decision itself, hand over to the `closing` skill; for objections raised here, the `objection-handling` skill.
 1. **Check fit, not feelings.** Not "was that valuable?" (yes/no) but "You said [priority one] mattered most. Does what I showed map to that?" (Finch).
@@ -100,6 +111,20 @@ For high-volume or repeat sales, Hormozi records short videos that the buyer wat
 
 ### 10. Logistics
 Screen share ready, proof tabs open, plain background, light in front, upper body in frame (Saad). Rehearse the first two minutes aloud. If you use AI to draft slides, give it your standard deck skeleton and the account's call transcripts, and check policy before uploading customer material (Finch, Murray).
+
+### 11. Scoring a demo
+Use when the user asks to score a demo from a transcript, recording notes or their own account. Six phases, each 0, 2 or 4, built from the rules above.
+
+| Phase | 0 | 2 | 4 |
+|---|---|---|---|
+| Recap and agenda | Opens with the product or a company overview | Recaps, but in the seller's words or without checking it is still true | Buyer's problems recapped in their words with their numbers, "has anything changed?" asked, agenda agreed |
+| Focus | Feature tour; most of what was shown maps to nothing the buyer said | Some segments tied to named problems, others filler | Two or three segments, each opened with a problem the buyer named |
+| Proof | Claims only | A story or number, but generic or unattributed | A true customer story or result matched to this buyer's situation, attributed |
+| Audience | Same pitch to everyone; a sceptic or senior person ignored | Some translation to roles, or one person's hesitation noticed but not asked about | Value stated in each attendee's terms; a hesitant person asked directly and kindly |
+| Questions and control | Long monologues; questions answered at length or dodged | Questions answered but not tied back; some talk over 30 seconds without a check | Short answers tied back to a named problem; a confirm question after each segment; unknowns promised with a date |
+| Close and next step | "Was that helpful?" then "I'll send the deck" | Next step discussed but not booked, or booked without the people who decide | Fit check against the stated priority, commitment question, a dated next step with the right people accepted on the call |
+
+Same rules as discovery scoring: a quote behind every score above 0; phases that did not happen are N/A; a false claim, invented result or pressure is reported above the total and never averaged away; a booked meeting does not by itself earn a 4. Total out of 24, then the two changes that would have helped most, each as a rewritten line. For the full debrief (actions, CRM, recap email), hand off to the `call-debrief` skill.
 
 ## Demo plan template
 ```
@@ -158,6 +183,18 @@ Risks: [missing decision maker, untested claim, competitor strength]
 - [ ] Trial or proof of value, if proposed, has criteria, an end date and a senior sponsor
 - [ ] No invented numbers, no promise the product cannot keep, no competitor bashing
 - [ ] Anything that only suits one-call, high-ticket or B2C selling is flagged
+- [ ] No security, compliance or integration claim beyond what the user confirmed
+- [ ] Any demo score cites a quote per phase; absent phases are N/A
+
+## Reference files
+- `references/worked-example.md`: a discovery summary for an invented clinic group turned into a complete demo plan, talk track and next-step script. Read before building a first demo plan, or to show the user what good looks like.
+
+## Related playbooks
+- `discovery`: when there is no discovery output yet, or the demo raised new problems that need diagnosing.
+- `objection-handling`: for objections raised in the demo, including security, technical fit and integration concerns.
+- `closing`: after a successful demo, for pricing, the proposal, the mutual action plan and the decision.
+- `call-debrief`: after the demo, for the full debrief and recap email.
+- `competitive-selling`: when the buyer is comparing you with a named rival or running a bake-off.
 
 ## Learned from
 Scott Leese, Andy Elliott, Eric Finch and Connor Murray (Tech Sales With Higher Levels), Alex Hormozi (Acquisition.com), Saad Khaja (saadsells), Jeremy Miner (NEPQ), Dan Martell, Erik Fisher, Vanessa Van Edwards (analysing Mark Cuban's pitch), Derek Thompson (MAYA).

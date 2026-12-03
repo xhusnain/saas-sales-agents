@@ -83,3 +83,46 @@ Short version; posting is a separate discipline.
 ## 10. Introductions
 
 Underused because cold outreach feels "purer" (Kelly). Even a weak mutual connection can give an intro or intel. Shared former employers are legitimate openers when true ("fellow [company] alum"); invented common ground is not.
+
+## 11. Account safety: limits, pending invites, warm-up, recovery
+
+A restricted LinkedIn account loses its network and its history at once, and it is usually the user's personal account. Protect it before scaling anything. Unless named, the rules below are general practice among outbound teams, not figures LinkedIn publishes.
+
+**What LinkedIn says.** Its help pages confirm a limit on invitations exists but give no number, and state that automation tools and browser extensions that act for you break the User Agreement (section 8.2) and can lead to restriction. Whether to use any automation tool is the user's decision and the risk is theirs; this plugin never recommends one.
+
+**Conservative ceilings** (a personal or Sales Navigator account in good standing; lower them for a new or quiet account):
+
+| Action | Daily | Weekly | Why |
+|---|---|---|---|
+| Connection requests | 10-20 | Under ~100 | Third-party tools commonly observe a weekly invitation cap near 100 on standard accounts; LinkedIn does not publish it, and it changes |
+| Messages to existing connections | Up to ~50, each written for the person | - | Identical messages in bulk look like spam to recipients and to LinkedIn |
+| Profile views from search | A few dozen | - | Bursts of views read as scraping |
+| InMail | Within your monthly credits | - | Low acceptance burns credits (section 7) |
+
+**Pending invitations.** Keep unanswered invitations to a few hundred at most; withdraw any older than two to three weeks. A long tail of ignored requests, and especially "I don't know this person" responses, is the clearest risk signal. Inviting only second-degree contacts and people who posted in the last 30 days (section 3) keeps acceptance high.
+
+**Warm-up for a new or dormant account.** Two to three weeks of normal manual use before any volume: complete the profile (section 1), connect with people you actually know, comment on a few posts a day, post once or twice. Then raise connection requests by a few a day each week. Work in business hours on weekdays, at an uneven pace, the way a person does.
+
+**Health signals to watch weekly.**
+- Acceptance rate falling below roughly 20-30% of requests sent.
+- Reply rate to first messages dropping while volume stays the same.
+- LinkedIn warnings, CAPTCHAs, or requests to confirm an email address for each invite.
+Any one of these means cut volume by half and fix targeting or the note before continuing.
+
+**If the account is restricted.**
+1. Stop every tool or extension that acts on the account; follow LinkedIn's own verification steps.
+2. Two weeks of manual use only: answer existing threads, comment, post. No new outreach.
+3. Withdraw old pending invitations.
+4. Ramp back at half the previous ceilings and rebuild slowly.
+5. Do not open a second account to keep going; fake or duplicate accounts break the terms and get removed (Margaret's point in section 7).
+
+**Never:** buy or rent accounts, scrape profiles into lists, or send the same note to hundreds of people. LinkedIn cannot be scaled like email; the channel works because it is personal.
+
+---
+
+## Sources (checked 2026-12-03)
+
+- LinkedIn Help, "Invitation limit reached": https://www.linkedin.com/help/billing/answer/a550555 (confirms a limit, no number)
+- LinkedIn Help, "Prohibited software and extensions": https://www.linkedin.com/help/linkedin/answer/a1341387
+- LinkedIn Help, "Automated activity on LinkedIn": https://www.linkedin.com/help/linkedin/answer/90586
+- Weekly invitation figures near 100 are third-party observations (for example https://phantombuster.com/blog/social-selling/linkedin-connection-request-limit/), not LinkedIn's; treat as approximate and changing.

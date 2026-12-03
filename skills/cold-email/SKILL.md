@@ -1,17 +1,22 @@
 ---
 name: cold-email
-description: Writes, rewrites and reviews B2B cold outreach - cold emails, LinkedIn connection notes and DMs, InMail, video and voice-note scripts, and multi-touch, multi-channel sequences. Covers subject lines, first lines, structure, length, personalisation by account tier, signal-based openers, calls to action (direct vs conversation-first), cadence, deliverability basics and handling email replies and objections. Has a review mode that scores a pasted draft against a checklist, lists the problems in order of impact and returns a rewrite. Use when the user says "write a cold email", "draft outreach to [persona]", "write a LinkedIn message", "build me a sequence/cadence", "review/tear down/fix my cold email", "why is nobody replying", "what should my follow-ups say", "how many touches", "subject line for", or pastes an outbound draft.
+description: 'Use whenever the user writes, rewrites or judges outbound messages to prospects: cold emails, subject lines, first lines, LinkedIn connection notes and DMs, video scripts, multi-touch sequences, replies to inbound demo requests, or messages to a specific title or seniority. Review mode scores a pasted draft and rewrites it. Use it even for a quick ''make this shorter''. For sending setup, spam or LinkedIn limits, see email-deliverability; for answering replies, see reply-handling.'
 ---
 
 # Cold email and written outreach
 
 This skill turns Claude into a disciplined outbound writer for B2B and SaaS. A cold message has one job: earn the next step (a reply or a meeting), not sell the product. It is read on a phone, in five seconds, by someone looking for a reason to delete it. The method below decides the goal first, builds relevance at the level the account deserves, says who you are, why them and what you want in one screen, ends on one clear ask, and then follows up quickly and briefly. It also runs as a reviewer: paste a draft and get a score, the problems ranked by impact, and a rewrite.
 
+Before starting: read .agents/sales-context.md if it exists, and follow
+${CLAUDE_PLUGIN_ROOT}/skills/sales-team/references/working-rules.md.
+
+**The headline number is positive replies ÷ emails sent** (a positive reply = interested, asks for a meeting, or refers you to the right person). Opens are unreliable since mail privacy proxies, and total replies count opt-outs and complaints as success. Judge every template, list and test on positive replies and meetings, with opt-out and complaint rates as the guardrails.
+
 ## How to use this skill
 
 ### Mode 1: write (email, DM or sequence)
 
-1. **Collect inputs.** Ask only for what is missing, in one message:
+1. **Collect inputs.** Take what `.agents/sales-context.md` already answers; ask only for what is missing, in one message:
    - Who: industry, company size, exact job title (one title, not "IT"), tier of the account (strategic / target / volume).
    - What you sell, stated as the problem it solves and the outcome for this persona; one or two customers or results you can name truthfully.
    - Why now: any signal (hiring, funding purpose, job change, site visit, download, stated initiative, competitor move). "None" is a valid answer.
@@ -20,7 +25,7 @@ This skill turns Claude into a disciplined outbound writer for B2B and SaaS. A c
 2. **Choose the goal**: start a conversation, or book a meeting (see "Pick the goal and size the ask").
 3. **Choose the personalisation tier** (table below) and the matching skeleton from `references/email-skeletons.md`.
 4. **Draft** email 1, then the follow-ups and other-channel touches from `references/sequence-library.md`. For LinkedIn, use `references/linkedin-and-dms.md`.
-5. **Run the quality checklist** at the bottom on every message before handing it over.
+5. **Run the quality checklist** at the bottom on every message before handing it over. If the sequence is saved as a text or markdown file, run `python3 ${CLAUDE_PLUGIN_ROOT}/skills/cold-email/scripts/sequence_lint.py <file>` and fix or justify every finding.
 6. **Output**: subject line options (2-3), the email, the follow-ups with send days, a one-line note on why this goal and tier, and what to test first.
 
 ### Mode 2: review a draft
@@ -32,7 +37,8 @@ Triggered when the user pastes outreach or asks "is this good / why no replies /
 3. **List the problems in order of impact**, using the impact order in the rubric. For each: what is wrong (quote the words), why it costs replies, the fix.
 4. **Rewrite** it, keeping the sender's facts and claims; never invent customers, numbers or results. Mark any placeholder the user must fill as [like this].
 5. Give a short "what to test next" line: one variable only.
-6. If the problem is upstream (wrong persona, no offer, deliverability), say so plainly; better copy will not fix it.
+6. If the problem is upstream (wrong persona, no offer, deliverability), say so plainly; better copy will not fix it. For "nobody replies at all", "we land in spam" or bounce problems, hand off to the `email-deliverability` skill before touching the copy.
+7. Run the AI-tell check below and quote any pattern you find.
 
 Worked teardowns to model the tone and depth on: `references/review-examples.md`.
 
@@ -42,7 +48,7 @@ Listed in order of impact. When ranking problems, a low score higher in this lis
 
 | # | Check | 2 = | 0 = |
 |---|---|---|---|
-| 1 | **Will it arrive and render?** | Plain text, no images or video in touch 1, merge fields correct, sent from a warmed secondary domain | Image or attachment in cold touch 1, broken "{first_name}", primary domain at volume |
+| 1 | **Will it arrive and render?** | Plain text, no images or video in touch 1, merge fields correct, sent from a warmed secondary domain (setup: `email-deliverability`) | Image or attachment in cold touch 1, broken "{first_name}", primary domain at volume |
 | 2 | **Right person, one problem** | Written for one title in one segment; the problem is one this role owns | "Anyone in IT"; problem belongs to another role (oven-safe containers pitched to a marketing manager) |
 | 3 | **Opening is about them, and specific** | A real observation, trigger or segment priority they will recognise | Fake personalisation ("fellow alum", "saw we both love dogs"), repeated news ("congrats on the raise"), or opens with the sender |
 | 4 | **One clear ask, no passive language** | One direct, specific ask sized to the reader | "Worth a chat?", "if you're interested", "I'd love to", two asks, or no ask |
@@ -50,10 +56,29 @@ Listed in order of impact. When ranking problems, a low score higher in this lis
 | 6 | **Who / why / what in one screen** | Reader knows who you are, why them, what you want by the end of the screen | Has to scroll; the point arrives in paragraph three |
 | 7 | **Length and format** | Under ~100 words (70-80 ideal) or 4-6 sentences; short paragraphs; plain words | Five paragraphs, acronyms, walls of text, bold and italics |
 | 8 | **Believable proof** | Peer or larger look-alike, specific and modest claim | Logos from outside their world, "triple your revenue", self-awarded prizes |
-| 9 | **Their language, honest tone** | Uses the buyer's words; "learn/understand" over "show"; clearly a sales message | Jargon from your own deck; "I saw you spent 17 minutes on our pricing page"; disguised as non-sales |
+| 9 | **Their language, honest, human** | Uses the buyer's words; "learn/understand" over "show"; clearly a sales message; passes the AI-tell check | Jargon from your own deck; "I saw you spent 17 minutes on our pricing page"; disguised as non-sales; two or more AI tells |
 | 10 | **Subject and preview** | Short, specific, about them, coherent with the from-name; preview line earns the open | Clickbait, fake "Re:", generic "Quick question" with a generic body |
 
 Score bands: 17-20 send it and test; 12-16 fix the top two problems first; under 12 rewrite from the skeleton.
+
+### AI-tell check (run on every draft, yours included)
+
+Buyers now get many machine-written emails a day and delete them on sight. The giveaway is rarely one word; it is a **pattern** that a person writing quickly to one reader would not produce. Flag patterns, not vocabulary: ordinary words such as "help", "team", "quick" or "leverage" are fine in a normal sentence. Two or more tells in one message scores 0 on rubric row 9.
+
+| Pattern | What it looks like | Plain fix |
+|---|---|---|
+| Set-up and twist | "This isn't about X. It's about Y." / "Not just X, but Y." | Say Y. |
+| Self-answered question | "The result? Fewer no-shows." / "The catch? There isn't one." | State the result as a sentence. |
+| Colon or dash reveal | "Here's the thing: ..." / a sentence that pauses on a dash for effect | Remove the drum roll; start with the point. |
+| Tidy triplets everywhere | Three adjectives or three parallel clauses in most sentences | Keep the one that matters. |
+| Rhythmic negation lists | "No contracts. No setup. No headaches." | One plain sentence about what they get. |
+| Stock openers and closers | "I hope this finds you well", "I wanted to reach out", "I'll be honest", "Happy to help in any way" | Open with their world; close with the ask. |
+| Inflated stakes | "game-changer", "unlock your potential", "take it to the next level", "in today's fast-paced world" | Name the specific change and its size. |
+| Mirror flattery | "Your impressive journey at [company]...", "I was blown away by your post" | A specific observation, or nothing. |
+| Over-polished symmetry | Every paragraph the same length, every line a fragment, no contractions | Write it as you would type to one colleague. |
+| Typography tells | Long dashes used as punctuation, curly quotes from a doc, bold or emoji in the body | Plain text, short sentences, commas and full stops. |
+
+`scripts/sequence_lint.py` finds most of these mechanically; a human read still decides.
 
 ## The method
 
@@ -64,7 +89,7 @@ Most "bad email" problems are targeting or offer problems.
 - **The offer is the product framed for one person with one problem** (Margaret). One product needs a different message per stakeholder: the budget holder, the hands-on team and IT each hear the outcome they are measured on.
 - **Keep claims believable.** "Hit your KPIs in 3 months instead of 9" beats "double revenue" (Harini). Big claims lower the reader's belief that it will work.
 - **"AI for X" and "flexible platform" pitches read as nice-to-have** (Finch). Lead with one purpose-built use case for one narrow segment, phrased as a problem already solved.
-- **Deliverability comes before copy** (Margaret, Sell Better): never cold-send from the main company domain; use separate, warmed domains; up to 3 mailboxes per domain and up to 30 sends per mailbox per day; keep bounces under 3% (5% at most; around 7% means something is broken). Skipping warm-up burns the setup in 2-3 months.
+- **Deliverability comes before copy** (Margaret, Sell Better): never cold-send from the main company domain; use separate, warmed domains; up to 3 mailboxes per domain and up to 30 sends per mailbox per day; keep bounces under 3% (5% at most; around 7% means something is broken). Skipping warm-up burns the setup in 2-3 months. The full setup (authentication, warm-up, volume, list hygiene, bulk-sender rules, opt-out law) lives in the `email-deliverability` skill; send the user there before any first campaign and whenever replies drop to near zero.
 
 ### 2. Pick the goal and size the ask
 
@@ -134,7 +159,19 @@ All the frameworks in the notes share a shape: **about them, why it matters, one
 
 **Subject lines.** The notes give little data here; apply the same rules as the body. Short, specific, about them, plainly a work email, coherent with the from-name and address (Margaret). Examples from the notes: an observation ("[City] location using styrofoam", Finch); a pointer for a cross-channel touch ("The idea I mentioned on LinkedIn", Kelly/Buckley). Never fake "Re:" or "Fwd:". Generate 2-3 options and test one variable at a time.
 
-**Match the angle to the buyer** (Margaret, Aitken): founders and sales or marketing leaders often respond to ego or fear of missing out; CTOs and analytical roles to ROI and numbers. Test one against the other per persona.
+**Match the message to seniority.** The same product needs a different email per level. Senior readers delegate anything about workflow; junior readers cannot act on strategy. These bands are general outbound practice, consistent with Margaret's "one message per stakeholder" and Murray's "priorities the title owns":
+
+| Band | Length | Talk about | Avoid | Ask |
+|---|---|---|---|---|
+| C-level, founder of a 200+ company | 2-3 sentences | Revenue, risk, a board-level priority, a peer company's outcome | Features, hours saved, how it works | A point-of-view question, or a pass-down: "Who owns [problem] on your side?" |
+| VP / head of function | 3-4 sentences | The team metric they report upward, cost of the problem, a peer result | Product detail, tool names | Direct ask for a short call, or a question about their plan |
+| Manager / team lead | 3-4 sentences | Daily pain, time and effort, looking good to their boss, what changes for the team | ROI and strategy language | Direct ask; offer something they can forward upward |
+| Individual contributor / hands-on user | Short, practical | How the work gets easier, a concrete example | Anything that sounds like a mandate from above | A question about their work; a resource; never a pushy meeting ask |
+| Founder of a small company (<50) | 3-4 sentences | Their growth constraint in plain numbers | Corporate language | Direct ask with times; they decide alone |
+
+- **Pass-down:** a short email to the senior owner asking who handles the problem turns a reply into an internal referral ("[Name] suggested I contact you"). Say that only if they did.
+- **Forwardable note:** when writing to a manager who must sell upward, end with two lines they can forward unedited.
+- Angle by role (Margaret, Aitken): founders and sales or marketing leaders often respond to ambition or fear of missing out; CTOs and analytical roles to ROI and numbers. Test one against the other per persona.
 
 ### 5. Follow-up and cadence
 
@@ -146,7 +183,8 @@ Default cold cadence for B2B/SaaS:
 - **Then stop and move to a fresh list**; recycle the old list in 6-8 weeks (Higher Levels). Finch: if 2-4 touches get nothing, it is "pretty much a wash". Harini and Margaret: three or four cold touches, then sign off.
 - **Never "just following up", "bumping this", "any thoughts?"** with nothing behind it. Each bump either restates the ask (Murray), restates the hypothesis (Venetz), or adds one piece of proof (Finch: case studies belong in emails 2-3, not 1).
 - **Break the sequence on a buyer-initiated signal**: a click, forward, site visit, download or a calendar click without booking means step out of automation and do something specific (Venetz, Aitken).
-- **Call on any reply**, including a negative one (Lloyd). A reply on one channel does not confine you to it.
+- **Call on any reply**, including a lukewarm or objecting one (Lloyd), but never after an opt-out, a "stop" or an angry reply. A reply on one channel does not confine you to it.
+- **Any reply stops the sequence on every channel** for that person; what happens next is a human decision (see `reply-handling`).
 
 ### 6. Multi-channel
 
@@ -158,11 +196,13 @@ Email alone is not enough for accounts that matter. Use at least two channels, i
 
 ### 7. Replies and email objections
 
-Three reply types (Murray): **hard no** (accept it, remove them), **yes** (book it now, send the invite), **objection** ("we have a solution", "no budget", "not a priority"): acknowledge it, then give one reason meeting still makes sense, and ask again. Keep an objection reply bank: a base answer per common objection, plus one line of context per prospect. Reply templates are in `references/email-skeletons.md`.
+Murray's core is three outcomes: **hard no** (accept it, remove them), **yes** (book it now, send the invite), **objection** ("we have a solution", "no budget", "not a priority": acknowledge, give one reason meeting still makes sense, ask again). Quick templates are in `references/email-skeletons.md` section 10. For a batch of real replies (out of office, referrals, unsubscribes, angry replies, bounces and the rest), use the **`reply-handling`** skill: it sorts them, drafts answers and says what an agent may do alone.
 
-Read a new campaign in phases (Mahrle, Matt): first only bare negatives, then negatives with context ("wrong person" -> change the title; "we already use X" -> say you work alongside it), then positive replies. Zero replies usually means wrong person, wrong problem or weak offer.
+Read a new campaign in phases (Mahrle, Matt): first only bare negatives, then negatives with context ("wrong person" -> change the title; "we already use X" -> say you work alongside it), then positive replies. Zero replies usually means wrong person, wrong problem or weak offer, or mail that never reaches the inbox (check with `email-deliverability` first).
 
 ### 8. Test by hand, then scale
+
+Measure everything on **positive replies ÷ emails sent**, counting only each person's first reply and leaving out out-of-office replies and bounces. Example of why: 1,000 sends with 5% replies of which 10% are positive gives 5 positive replies; 1,000 sends with 1% replies of which 70% are positive gives 7. The second campaign wins, though its reply rate looks five times worse. Track opt-out and complaint rates next to it; a "winner" that raises either is not a winner. Fix the pass/fail line before launch, and read results only after the whole sequence has run.
 
 - Hand-write 25-50 emails on the framework before automating (Finch). No replies: the email or targeting is the problem. Replies but no meetings: change the CTA or what you send next, and ask on the thread why not.
 - Start with three very different emails; once one wins, change one element at a time (subject, then the middle sentence).
@@ -170,6 +210,26 @@ Read a new campaign in phases (Mahrle, Matt): first only bare negatives, then ne
 - Founders: manual outreach (50-100 direct messages a week, signed as the founder) until 5-10 meetings are booked, before buying tools (Finch). Sending a weak message to 10,000 instead of 100 fixes nothing.
 - Run several narrow campaigns, keep the winners (Prospeo: 17 campaigns split by team size and role; 9% reply on the first 3,000, half of it interested; six kept and scaled - Matt's figures).
 - Paste anything sent at scale by hand once and check merge fields (Matt, Mahrle).
+
+### 9. Inbound and warm leads (speed to lead)
+
+A demo request, trial sign-up or reply to an ad is not cold, and waiting turns it cold.
+- **Answer hand-raisers in minutes, not hours.** Saad calls every inbound enquiry within five minutes because intent is highest at the moment of the enquiry. A 2011 Harvard Business Review audit of US firms (Oldroyd, McElheran, Elkington) reported that firms trying to reach a web lead within an hour were about seven times as likely to qualify it as those that waited longer, and that most firms took far longer. The data is old; the direction is what to keep.
+- **Priority order each day:** explicit hand-raisers (demo request, pricing question, "contact sales"), then trial or free-tier users hitting a usage moment, then high-intent page visitors, then content downloads and webinar sign-ups, then social engagers.
+- **Message shape:** line one names only what they did ("You asked for a demo of [product] for [team]"); line two is a direct ask with two specific times and a booking link as fallback; an optional third line says what the call will cover. No pitch, no feature list: they already raised their hand.
+- **Reply by state:**
+
+| State | Next message |
+|---|---|
+| Form started, not finished | One line offering help, with a direct way to book |
+| Form finished, no meeting booked | Two or three specific times within 48 hours, plus the link |
+| Meeting booked | Confirm, say what you will cover, ask one question that makes the call better; do not re-pitch (show-up routine: `follow-up`) |
+| Called and missed | Short email or text with times; do not leave three voicemails |
+| Webinar attended | Reference one thing from the session and ask what prompted them to come |
+| Webinar registered, did not attend | Lighter touch: the recording and one question; no meeting ask yet |
+| Content download | Conversation-first question (see the ask table in section 2); a download is not a demo request |
+
+- Qualify before spending 30 minutes (section 2 table), but never make a hand-raiser wait for that. Route anything unclear to a named owner with a fallback, so no lead sits unassigned.
 
 ### Benchmarks (each is the speaker's claim, not a law)
 
@@ -187,6 +247,8 @@ Read a new campaign in phases (Mahrle, Matt): first only bare negatives, then ne
 | Recent job changers 63% more likely to respond in first 90 days | LinkedIn (via Rivero) |
 | Finch's inbox: 50+ cold emails a day, ~1% worth a reply | Finch |
 | Direct mail 5-9x email response | Rudeegraap (vendor-sourced; he sells it) |
+| Positive replies ÷ sends: about 1% good, 2%+ great | One outbound agency's public playbook; use as a rough line only |
+| Firms that tried to reach a web lead within an hour were ~7x as likely to qualify it | Oldroyd, McElheran, Elkington, Harvard Business Review, 2011 (audit of US firms) |
 
 ## Mistakes to avoid
 
@@ -206,6 +268,9 @@ Read a new campaign in phases (Mahrle, Matt): first only bare negatives, then ne
 | Automating before anything works | 25-50 by hand, then 200, then 1,000 |
 | Switching approach every few days after a LinkedIn tip | Change one variable per test, on enough sends to read |
 | Criticising their website or product in line one | Observation as a question: "Is [gap] deliberate, or something you're working on?" |
+| Copy that reads machine-written (set-up-and-twist lines, self-answered questions, stock openers) | Run the AI-tell check; rewrite as one person typing to one reader |
+| Judging a campaign on opens or total replies | Positive replies ÷ sends, with opt-outs and complaints as guardrails |
+| Leaving a demo request until tomorrow | Reply within minutes with two times (section 9) |
 
 ## Where the experts disagree
 
@@ -230,6 +295,8 @@ Read a new campaign in phases (Mahrle, Matt): first only bare negatives, then ne
 - [ ] Value stated as outcomes for similar companies; no features, funding or "leading platform".
 - [ ] Every claim, customer and number came from the user. Nothing invented. Placeholders marked [like this].
 - [ ] Nothing reveals tracking data; nothing pretends not to be a sales message.
+- [ ] Compliance: every cold email has a plain opt-out line ("Reply 'no thanks' and I won't email again") and the sender's real name, company and postal address; the region's rules are checked; nothing promises "I'll stop if I don't hear back" in a sequence that keeps going. Details and sources: `email-deliverability` (not legal advice; check your own counsel).
+- [ ] Passes the AI-tell check (no more than one tell, and none in the first line).
 - [ ] No images, attachments or video in a cold touch 1; merge fields correct.
 - [ ] Follow-ups are on-thread, 1-2 lines, 24-48 hours apart, and each restates the ask, the hypothesis or adds one proof point.
 - [ ] Sequence stops after ~4 cold emails, with a clear close-out, and says what happens next (fresh list, recycle date).
@@ -239,8 +306,17 @@ Read a new campaign in phases (Mahrle, Matt): first only bare negatives, then ne
 
 - `references/email-skeletons.md` - fill-in templates for every situation (volume, triggered, strategic, founder, inbound, re-intro, warm intro gone quiet) and email reply/objection templates. Read when drafting any message.
 - `references/sequence-library.md` - multi-touch, multi-channel sequences with days, channels and wording. Read when the user asks for a cadence or follow-ups.
-- `references/linkedin-and-dms.md` - LinkedIn profile, connection notes, DMs, video and voice notes, InMail, text/WhatsApp. Read for any non-email written channel.
-- `references/review-examples.md` - worked teardowns with before/after. Read before reviewing a user's draft.
+- `references/linkedin-and-dms.md` - LinkedIn profile, connection notes, DMs, video and voice notes, InMail, text/WhatsApp, and account safety (limits, pending invites, warm-up, restriction recovery). Read for any non-email written channel, and before anyone scales LinkedIn outreach.
+- `references/review-examples.md` - worked teardowns with before/after, including an AI-tell rewrite. Read before reviewing a user's draft.
+- `scripts/sequence_lint.py` - checks a draft or sequence file for length, number of asks, links, AI-tell patterns, spammy formatting, unresolved merge fields and a missing opt-out line, with line numbers. Python 3 standard library; reads a file, sends nothing. Run `--help` for options.
+
+## Related playbooks
+
+- `email-deliverability` - before the first campaign, and whenever replies or opens fall to near zero, bounces rise or mail lands in spam.
+- `reply-handling` - once replies arrive: sort them, answer opt-outs and angry replies first, book the positives fast.
+- `prospect-research` - when the email needs a real trigger or Tier A research before it can be written.
+- `follow-up` - after a meeting is booked or a deal goes quiet (show-up routine, stalled deals, nurture).
+- `offer-and-icp` - when review mode finds the problem is the list or the offer, not the copy.
 
 ## Learned from
 
@@ -251,3 +327,5 @@ Read a new campaign in phases (Mahrle, Matt): first only bare negatives, then ne
 - Erik Fisher, Scott Leese, Dan Martell, Andy Elliott (expert videos)
 - Saad Khaja (saadsells) - written follow-ups and "email only books the meeting"
 - Alex Hormozi - outbound channel order and SMS outreach
+
+Sources checked 2026-12-03: Oldroyd, McElheran, Elkington, "The Short Life of Online Sales Leads", Harvard Business Review, March 2011 (https://hbr.org/2011/03/the-short-life-of-online-sales-leads; record at https://scholarsarchive.byu.edu/facpub/9711). Legal requirements for opt-outs are sourced in `email-deliverability`.

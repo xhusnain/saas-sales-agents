@@ -22,17 +22,7 @@ Ask these during discovery, not at the end (Saad's Gate 2, Finch, Martell):
 
 ## 3. Stakeholder map
 
-| Role (Fisher's account anatomy, plus common SaaS roles) | Name | What they are measured on | Their view of us | Who on our side covers them | Last contact |
-|---|---|---|---|---|---|
-| Champion (sells for you internally) | | | | | |
-| Economic buyer (signs or approves budget) | | | | | |
-| Their boss's priority (what the buyer must deliver upward) | | | | | |
-| Users / team leads | | | | | |
-| Technical or security evaluator | | | | | |
-| Finance / procurement | | | | | |
-| Legal | | | | | |
-| Coaches and influencers | | | | | |
-| Opponents (prefer another option or no change) | | | | | |
+Use the one stakeholder map in the `deal-review` skill (`skills/deal-review/references/qualification-and-stakeholders.md`): role, stance with evidence, what each person is measured on, last two-way contact, who on our side covers them, and the next move. For the plan, make sure it covers at least: champion, economic buyer, the economic buyer's boss's priority, users, technical or security evaluator, finance or procurement, legal, and anyone who prefers another option or no change.
 
 Rules
 - Multi-thread from the first booked call. Sell Better's Buckley puts mid-market buying groups at 6–10 people and enterprise at 20+ (his estimate).

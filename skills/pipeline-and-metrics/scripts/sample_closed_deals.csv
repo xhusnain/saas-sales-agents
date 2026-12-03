@@ -1,0 +1,50 @@
+Opportunity Name,Stage,Amount,Created Date,Closed Date,Stage Before Close,Closed Reason,Segment,Lead Source,Competitor
+Deal 01,Closed Lost,48000,2026-02-12,2026-04-23,Discovery,Price,Hospital outpatient,Outbound,Rival A
+Deal 02,Closed Lost,9000,2026-05-14,2026-06-30,Discovery,Product gap: EHR integration,Single clinic,Outbound,None
+Deal 03,Closed Won,36000,2026-04-23,2026-05-21,Commit,Value proven in trial,Clinic group 10-50,Referral,Rival B
+Deal 04,Closed Lost,36000,2026-01-20,2026-04-23,Proposal,Price,Clinic group 10-50,Outbound,Rival B
+Deal 05,No Decision,12000,2026-03-20,2026-06-01,Discovery,Priority changed,Single clinic,Referral,Rival B
+Deal 06,Closed Won,48000,2026-06-02,2026-08-02,Commit,Value proven in trial,Single clinic,Outbound,Rival B
+Deal 07,No Decision,36000,2026-05-29,2026-06-25,Qualified,Champion left,Hospital outpatient,Referral,Rival A
+Deal 08,No Decision,24000,2026-05-04,2026-08-06,Evaluation,Champion left,Clinic group 10-50,Outbound,Rival B
+Deal 09,No Decision,18000,2026-01-25,2026-04-28,Proposal,Champion left,Hospital outpatient,Inbound,Rival A
+Deal 10,Closed Lost - No Fit,36000,2026-01-23,2026-02-27,Proposal,Too small,Single clinic,Outbound,Rival A
+Deal 11,Closed Lost,36000,2026-06-25,2026-07-24,Evaluation,Product gap: EHR integration,Hospital outpatient,Inbound,Rival B
+Deal 12,Closed Lost,9000,2026-07-28,2026-10-14,Discovery,Product gap: EHR integration,Single clinic,Referral,Rival B
+Deal 13,Closed Won,18000,2026-07-11,2026-09-18,Commit,Fit to stated need,Hospital outpatient,Referral,Rival A
+Deal 14,Closed Won,18000,2026-04-13,2026-06-19,Commit,Value proven in trial,Single clinic,Inbound,None
+Deal 15,Closed Lost - No Fit,12000,2026-05-11,2026-06-07,Evaluation,Too small,Hospital outpatient,Outbound,Rival A
+Deal 16,Closed Lost,9000,2026-08-16,2026-11-07,Qualified,Product gap: EHR integration,Single clinic,Referral,Rival A
+Deal 17,No Decision,36000,2026-08-02,2026-10-16,Evaluation,Priority changed,Single clinic,Inbound,Rival B
+Deal 18,No Decision,9000,2026-03-05,2026-04-13,Qualified,No compelling event,Clinic group 10-50,Referral,None
+Deal 19,Closed Won,12000,2026-08-05,2026-10-06,Commit,Champion sold internally,Single clinic,Outbound,None
+Deal 20,Closed Lost,36000,2026-04-09,2026-07-16,Evaluation,Price,Hospital outpatient,Referral,Rival B
+Deal 21,Closed Lost - No Fit,24000,2026-07-13,2026-08-08,Proposal,No real pain,Single clinic,Inbound,None
+Deal 22,Closed Lost,12000,2026-04-17,2026-05-14,Discovery,Price,Single clinic,Outbound,None
+Deal 23,Closed Lost,9000,2026-01-18,2026-02-20,Qualified,Rival shaped requirements,Clinic group 10-50,Inbound,Rival B
+Deal 24,Closed Won,36000,2026-08-16,2026-09-23,Commit,Champion sold internally,Clinic group 10-50,Referral,Rival A
+Deal 25,No Decision,24000,2026-06-08,2026-08-13,Discovery,No compelling event,Single clinic,Inbound,Rival A
+Deal 26,Closed Lost,9000,2026-01-26,2026-03-05,Evaluation,Rival shaped requirements,Single clinic,Inbound,Rival B
+Deal 27,Closed Won,36000,2026-01-10,2026-02-17,Commit,Champion sold internally,Clinic group 10-50,Referral,Rival B
+Deal 28,No Decision,18000,2026-07-18,2026-10-13,Discovery,Priority changed,Single clinic,Referral,Rival A
+Deal 29,No Decision,12000,2026-04-06,2026-08-02,Evaluation,Priority changed,Clinic group 10-50,Referral,None
+Deal 30,No Decision,48000,2026-08-02,2026-10-12,Qualified,No compelling event,Hospital outpatient,Inbound,Rival A
+Deal 31,No Decision,18000,2026-01-12,2026-05-13,Proposal,Champion left,Clinic group 10-50,Referral,Rival B
+Deal 32,No Decision,48000,2026-04-29,2026-08-30,Evaluation,Champion left,Clinic group 10-50,Outbound,None
+Deal 33,Closed Won,12000,2026-02-24,2026-04-11,Commit,Champion sold internally,Hospital outpatient,Referral,None
+Deal 34,Closed Lost,48000,2026-06-21,2026-08-24,Discovery,Rival shaped requirements,Clinic group 10-50,Inbound,Rival B
+Deal 35,No Decision,12000,2026-05-07,2026-09-17,Proposal,Priority changed,Single clinic,Outbound,Rival B
+Deal 36,Closed Lost,9000,2026-04-17,2026-08-10,Qualified,Price,Clinic group 10-50,Outbound,None
+Deal 37,Closed Lost - No Fit,48000,2026-05-04,2026-09-04,Qualified,No real pain,Hospital outpatient,Inbound,None
+Deal 38,Closed Lost,9000,2026-02-07,2026-03-01,Discovery,Rival shaped requirements,Hospital outpatient,Outbound,Rival A
+Deal 39,No Decision,12000,2026-02-23,2026-06-28,Discovery,Champion left,Clinic group 10-50,Inbound,Rival B
+Deal 40,Closed Won,18000,2026-06-04,2026-07-19,Commit,Fit to stated need,Single clinic,Outbound,None
+Deal 41,No Decision,24000,2026-04-05,2026-08-17,Proposal,Priority changed,Clinic group 10-50,Referral,None
+Deal 42,Closed Lost,24000,2026-01-09,2026-05-20,Qualified,Rival shaped requirements,Clinic group 10-50,Outbound,None
+Deal 43,Closed Won,36000,2026-06-12,2026-07-14,Commit,Value proven in trial,Single clinic,Referral,Rival B
+Deal 44,Closed Lost,9000,2026-05-08,2026-09-05,Discovery,Price,Clinic group 10-50,Inbound,None
+Deal 45,No Decision,36000,2026-05-14,2026-07-30,Discovery,No compelling event,Single clinic,Inbound,Rival B
+Deal 46,No Decision,12000,2026-06-09,2026-09-02,Evaluation,Champion left,Hospital outpatient,Referral,Rival A
+Deal 47,Closed Lost,36000,2026-03-09,2026-06-26,Evaluation,Rival shaped requirements,Clinic group 10-50,Inbound,None
+Deal 48,Closed Lost,18000,2026-04-15,2026-06-30,Discovery,Rival shaped requirements,Clinic group 10-50,Inbound,None
+Open One,Proposal,20000,2026-10-01,,,,Single clinic,Inbound,None

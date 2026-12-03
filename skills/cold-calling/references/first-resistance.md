@@ -101,6 +101,7 @@ Never run down the competitor (James Buckley: the prospect assumes you will talk
 - *Ask who, and borrow the name* (Saad): "Who looks after [area]? Their name? Would it be all right if I say you pointed me to them?" Then open the next call: "[Referrer] mentioned you're the person responsible for [area]."
 - *Assumptive puzzlement* (Murray): "Okay, then who should I be speaking with? I do think it makes sense for us to talk."
 - *Wrong number into a conversation* (Saad): "Before I start pitching randomly, what do you do there?" Sometimes the wrong person is a buyer too.
+- *Which way were you sent?* If the name is their boss, a junior colleague or a peer in another team, the next lines differ: a prep call with the referrer, an offer to keep them in the loop, or a request for an email intro. Lines for the referrer and the new person are in `call-admin.md` section 4; wrong numbers and leavers are in section 3.
 
 ## 9. "We do it in-house"
 

@@ -1,11 +1,14 @@
 ---
 name: founder-led-sales
-description: Coaches a founder through selling their own B2B or SaaS product, from validating demand and landing the first 10 customers to reaching the first 100 and deciding when and how to hire the first salesperson. Covers founder outbound, network-led first customers, framing betas and pilots so they convert to paid, early pricing and packaging, free trials versus product-led versus sales-led motions, the B2C-versus-B2B decision, selling AI products to sceptical buyers, and the founder's own call discipline. Produces a founder 30-day sales plan. Use when the user says "I'm a founder, how do I get my first customers", "how do I sell my SaaS", "first 10 customers", "should I hire a salesperson yet", "when do I hire my first SDR/AE", "how should I price my product", "free trial or demo", "PLG or sales-led", "how do I sell an AI product", "our pilot users won't pay", "I'm technical and hate selling", or "build me a 30-day sales plan".
+description: 'Use whenever a founder sells their own B2B or SaaS product: first customers, validating demand, finding buyers from public complaints and requests, early pricing and pilots, PLG vs sales-led, outreach triggered by product usage or signups, selling an AI product, or when to hire the first salesperson. Produces a 30-day selling plan. Use it for any ''I''m a founder and...'' sales question. For the ICP itself, see offer-and-icp.'
 ---
 
 # Founder-led sales
 
 Founders are usually the best salesperson the company will have for its first year, and the most common early mistakes are trying to skip that stage: hiring a rep to "figure out sales", automating outreach before a message works, giving away free betas that never convert, and chasing famous logos that take two years to close. This skill turns the founder's conviction into a repeatable, documented process: a narrow first segment, one or two channels the founder will actually work, conversations that diagnose before pitching, early deals framed as commercial from day one, pricing that signals seriousness, and clear numbers that show when a hire would pay off. The output is a dated 30-day plan the founder can start on Monday.
+
+Before starting: read .agents/sales-context.md if it exists, and follow
+${CLAUDE_PLUGIN_ROOT}/skills/sales-team/references/working-rules.md.
 
 ## How to use this skill
 
@@ -30,8 +33,8 @@ Founders are usually the best salesperson the company will have for its first ye
 7. **Write the 30-day plan** using the output format, with daily activity numbers and the metrics to review weekly.
 
 Deeper material:
-- `references/first-customers-playbook.md`: validation calls, network asks, founder outreach templates, beta framing, free-work rules, content-led first customers. Read when the founder has fewer than 10 paying customers.
-- `references/pricing-trials-and-ai.md`: early pricing, trial and PLG decisions, B2C versus B2B, selling AI. Read when pricing, trials or an AI product are in play.
+- `references/first-customers-playbook.md`: validation calls, finding first customers from public demand signals, network asks, founder outreach templates, beta framing, free-work rules, content-led first customers. Read when the founder has fewer than 10 paying customers.
+- `references/pricing-trials-and-ai.md`: early pricing, trial and PLG decisions, product-led outbound triggered by usage, B2C versus B2B, selling AI. Read when pricing, trials, free users or an AI product are in play.
 - `references/first-sales-hire.md`: readiness test, pay, kit, interview process, first 90 days. Read when the founder asks about hiring.
 
 ## The method
@@ -62,6 +65,7 @@ Rules that apply at every stage:
 ### 3. Channels: one or two, worked daily
 
 - **Pick the channel closest to the founder's existing skill and do far more of it** (Hormozi), rather than three at once. Finch: one or two channels you will actually get up and do. Saad: every channel works for someone; pick one and act.
+- **Find people already describing the problem** (general practice, best before product-market fit). Write a one-paragraph product brief, then search forums, review sites, Q&A sites, issue trackers and job posts for five kinds of public demand: complaints, workarounds, requests, switching talk and timing events. Score each person on demand fit (stated pain, recency, role, company fit, reachability), keep an evidence ledger of exact quotes with links and dates, and reach out by hand, referencing the public post plainly. Only public posts under the person's own name; follow community rules; never pose as a user. The output is an evidence report (top pains, who has them, their words) plus the first 20 people to talk to. Method: `references/first-customers-playbook.md` section 1b.
 - **Start with the network** (Martell): go through contacts one by one; ask "who do you know" rather than "do you want it", which gets either "me" or a name. Referrals and introductions are the best first-customer channel in his experience.
 - **Hand-write before you automate.** Finch: two focused weeks of about 200 hand-written emails beat three months of mass dials for a founder who has never cold called; he has not met a founder who went to automation first and fixed the problem ("a turbo on a Honda Civic").
 - **Short list of 20–50 dream customers** (Rudeegraap): enrich contacts with a standard data tool, test messaging across email, calls, events and direct mail.
@@ -111,6 +115,8 @@ Detail: `references/pricing-trials-and-ai.md`.
 | B2B trial request from one contact | Scoped trial only | Agree what is being tested, success criteria, an end date, and the manager joins one meeting to see the plan (Finch). Unscoped single-thread trials almost never convert in his experience. |
 | Several individual sign-ups at one company | Treat as a lead, not a deal | Four or five sign-ups is the cue to call the company and reach someone with budget; individual users rarely carry a product through their organisation (Finch) |
 | Junior user signs up from an ICP company | Contact their manager | Michael (Sell Better) |
+
+**Product-led outbound: let usage choose who to contact** (general practice). Free and trial users signal need: a plan limit hit, an unusually large job, teammates invited, a sign-up from an ICP company, repeat upgrade-page visits. Send a plain note from a named person within hours, about the job they are doing, never about the events you logged; help first, upgrade second; stop on upgrade, a no, or two weeks of silence. When several people at one account use it, approach the budget holder with team-level usage as proof. Judge each trigger by upgrades within 14 days. Triggers, rules and a template: `references/pricing-trials-and-ai.md` section 2.
 
 **Users and buyers are different people** (Finch). Make the user succeed first, then build what the manager buys: reporting, visibility, the company's own playbook, faster ramp. The team and analytics features carry most of the enterprise value.
 
@@ -196,6 +202,8 @@ Full readiness sheet, job pitch, interview loop and first 90 days: `references/f
 - [ ] A hiring recommendation, if given, is backed by the founder's numbers or explicitly deferred until they exist.
 - [ ] Every expert number names who claimed it; nothing anecdotal is presented as a benchmark.
 - [ ] No tactic relies on deception, pretexts or false urgency.
+- [ ] Demand-signal prospects come with an evidence ledger (exact quote, link, date); nothing is sent automatically.
+- [ ] Product-led outreach talks about the user's job, never the logged events, and names the trigger it measures.
 - [ ] The plan includes a weekly review of ratios and one written process document that grows each week.
 
 ## Output format: founder 30-day sales plan
@@ -243,8 +251,17 @@ Stop or pivot rule: if after [n] conversations fewer than [n] confirm the proble
 Hiring check (fill in when ready): leads/month [ ], founder close rate [ ], deal size [ ], cycle [ ], rep earnings if matching founder minus 25% [ ]
 ```
 
+## Related playbooks
+
+- `offer-and-icp`: when the segment, claim or offer is unclear, before building the 30-day plan.
+- `prospect-research`: to research the dream-list accounts and find a fresh reason to reach out.
+- `cold-email`: to write and test the founder's outreach once the claim is set.
+- `discovery`: for the full structure of the founder's sales calls.
+- `pipeline-and-metrics`: to track the weekly ratios once there is a steady flow of conversations.
+
 ## Learned from
 
+- General industry practice for the public-demand-signal method and product-led outbound (no single named source)
 - Eric Finch, Chris (co-founder) and Connor Murray (Tech Sales With Higher Levels); guests Kris Rudeegraap and David Daneshgar on that channel
 - Alex Hormozi (Acquisition.com; "$100M Sales Team" and Scale or Fail consults)
 - Saad Khaja (saadsells; Think School podcasts, Masterclass, Build100 Workshop)

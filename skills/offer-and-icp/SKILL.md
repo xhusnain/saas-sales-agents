@@ -1,11 +1,14 @@
 ---
 name: offer-and-icp
-description: Defines who a B2B or SaaS company should sell to and what it should offer them. Builds the ideal customer profile from won-deal evidence, splits the market into segments and account tiers, names the buying triggers, specifies the lists to build, and constructs the offer (value equation, offer stack, guarantees and risk reversal, pricing anchors used as positioning), then positions it against "do nothing" and against named competitors. Use when the user says things like "define our ICP", "who should we target", "which segment first", "tier my accounts", "build a target list", "our offer isn't landing", "write our value proposition", "make this a no-brainer", "should we offer a guarantee", "how do we package or price this", "prospects say they're fine with what they have", "we keep losing to [competitor] on price", "how do we position against [competitor]", or "nobody replies to our outreach" when the real cause may be the offer or the targeting.
+description: 'Use whenever the user decides who to sell to or what to offer: ideal customer profile, segments and tiers, hard vs soft filters, buying triggers, building or cleaning a target list (verification, de-duplication, suppression), the offer, guarantees, lead magnets, positioning against competitors and ''do nothing'', or why the offer isn''t landing. Uses real proof or placeholders, never invented results. For one account''s research, see prospect-research.'
 ---
 
 # Offer and ICP
 
 Most "sales problems" are offer or targeting problems wearing a disguise. If the wrong people are on the list, or the right people hear a vague, risky, commodity offer, no script or sequence will rescue the numbers. This skill fixes the two things that sit upstream of every email, call and demo: exactly who the company sells to (and when they are most likely to buy), and what it offers them, framed so that buying looks safer and more valuable than staying put or picking a competitor. The output is a set of one-page documents a founder or sales team can hand to reps and to anyone writing outreach.
+
+Before starting: read .agents/sales-context.md if it exists, and follow
+${CLAUDE_PLUGIN_ROOT}/skills/sales-team/references/working-rules.md.
 
 ## How to use this skill
 
@@ -26,7 +29,7 @@ If there are no customers yet, say so, build the ICP as a hypothesis, and attach
 
 1. **Diagnose the order of failure** before writing anything (section 1).
 2. **Build the ICP from evidence**, not aspiration (section 2).
-3. **Segment, score and tier**, then specify the lists (section 3; detail in `references/icp-segmentation-and-lists.md`).
+3. **Segment, score and tier**, then specify and clean the lists (section 3; detail in `references/icp-segmentation-and-lists.md`).
 4. **Name the triggers** that open a buying window for each segment (section 4).
 5. **Construct the offer** per segment and per stakeholder (section 5).
 6. **Decide risk reversal and pricing anchors** (sections 6–7; detail in `references/offer-guarantees-and-pricing.md`).
@@ -61,6 +64,8 @@ Start from evidence, in this order (Martell, Fisher):
 
 **If everyone could be a buyer, the ICP is wrong** (Martell). Fisher: "If you try to sell to everybody, you'll sell to nobody."
 
+**Split hard filters from soft preferences** (general practice). For each attribute ask: "If an account matched everything except this, would we still contact them?" No means a hard filter that decides who is on the list (sub-sector, size floor, serviceable region, a required integration). Yes means a soft preference that ranks and personalises but never excludes (triggers, preferred tech, title variants). Triggers are almost always soft. Few hard filters, checked most selective first; disqualifiers split the same way (detail in the reference, section 2).
+
 **Score candidate segments** before choosing (Margaret's niche scoring, 1–5 each):
 
 | Criterion | Question |
@@ -82,8 +87,9 @@ Evidence quality, strongest first: customer conversations, then interviews with 
 - **Build homogeneous lists before sending anything** ("coil the spring", Murray): one list per title per industry, ideally per trigger, about 100 people each, with one message and one call opener per list.
 - **Use at least five filters** (Venetz): four firmographic (one may be technographic) plus one exact job title.
 - **Aim for a monthly priority list of 200–400 people** (Harini's figure) and exclude current customers, noise titles and recently contacted people.
+- **Clean before you send.** Verify every address and act on the result class (valid: send; invalid, role and disposable: remove; catch-all and unknown: small separate batch or re-verify, never full volume). Re-verify anything older than 30 days, since the Sell Better panel cites about 30% of contact data going stale a year. De-duplicate on email, then LinkedIn URL, then name plus company domain. Check one master suppression list (unsubscribes, bounces, "not interested", customers, open deals, recently contacted) before every launch. Enrich in the order that saves credits: filter and suppress first, verify only rows with an email, run AI research only on verified in-ICP rows.
 
-Full list-building procedure, scoring model and data-source notes: `references/icp-segmentation-and-lists.md`.
+Full list-building procedure, scoring model, data sources, the hygiene calendar and the suppression list: `references/icp-segmentation-and-lists.md` (section 7 for cleaning).
 
 ### 4. Triggers and the buying window
 
@@ -125,6 +131,13 @@ Work each term:
 **Lead with one purpose-built use case.** Finch reports that "AI for X" and "flexible platform that can automate anything" pitches stopped earning attention by mid-2024; a flexible engine sounds like a nice-to-have. State a narrow segment and a problem already solved, as if built for them: "We built [product] specifically for [narrow segment] to [named job at stated scale]."
 
 **Consider an easier entry offer.** Lead with the small, fast, low-risk piece and expand later: Michael (Sell Better) sells a quick, measurable result before the bigger project; Saad's enterprise route is to find the smallest place to deliver value first; Hormozi's "foot-in-the-door" is the small job competitors ignore. In SaaS: one team, one use case, one integration, priced under an approval threshold (section 7).
+
+**Build a front-end offer (lead magnet) for cold outreach** (general practice). A cold prospect will not book a demo from a stranger, but may accept something small and useful that shows competence. Builder:
+
+1. **Answer four intake questions:** what you sell; the best customer's main problem just before they bought; what you could deliver in under 30 minutes that a buyer would happily pay a small fee for; what you must not offer (legal, regulatory or contractual limits).
+2. **Generate candidates from these shapes:** a short audit of one thing (one page, one workflow, one report); a benchmark against peers from data you are allowed to share; a template or checklist they can use today; a teardown of one public asset with three fixes; a small slice of the work done free (check 100 rows, fix one flow); a 15-minute working session on their real case; a relevant introduction to a peer; access to a tool or calculator.
+3. **Score each 1–5** on: cost to deliver at volume (5 = cheap), value to the buyer, how well it shows your competence, how hard it is for others to copy. Keep only those scoring 15/20 or more.
+4. **Rules:** ask before sending ("want me to send the three fixes?"), so a reply is permission; never gate it behind a form in cold outreach; a meeting is not a lead magnet; deliver exactly what was promised; the magnet must lead naturally to the problem the paid product solves. Test magnets like any other variable (the `cold-email` skill).
 
 **If you cannot show ROI, sell a baseline** (Saad). Ban vague words such as "better" and "grow". Measure the customer's current number before starting and sell the move to a target. If they have no baseline, the first engagement builds it.
 
@@ -219,6 +232,9 @@ The most common competitor is the status quo. Finch: for a VP, the only thing wo
 - [ ] No competitor is disparaged; differences are framed as preference questions.
 - [ ] Every number quoted from an expert names who claimed it; nothing anecdotal is presented as a benchmark.
 - [ ] No urgency or scarcity that is not real.
+- [ ] Hard filters and soft preferences are listed separately; triggers sit in soft.
+- [ ] Any list handed over has been verified, de-duplicated and checked against the suppression list, or says it has not.
+- [ ] Any lead magnet scored 15/20 or more and is offered on permission, not behind a form.
 
 ## Output format
 
@@ -230,8 +246,10 @@ Produce these three documents. Use [placeholders] where data is missing and list
 ICP ONE-PAGER: [Company] — [date] — status: evidence-based / hypothesis
 
 Primary segment: [industry > sub-sector], [size band: employees or revenue], [geography]
-Technographic / qualifying filter: [e.g. uses tool X, has team Y]
+Hard filters (exclude if not met): [e.g. sub-sector, size floor, region, required system]
+Soft preferences (rank and personalise only): [e.g. triggers, preferred tech, title variants]
 Exclusions: [current customers, segments that churn, sizes we cannot serve]
+List hygiene: verified [date] / de-duplicated / suppression checked [Y/N]
 
 Buying committee
 | Role (exact title) | Part in deal (initiator/champion/signer/blocker) | Measured on | Their pain in their words |
@@ -264,6 +282,7 @@ Obstacles we remove → component that removes it → proof
 2. ...
 Effort we take off them: [setup, migration, training included]
 Risk reversal: [guarantee or pilot terms, conditions]
+Front-end offer for cold outreach: [lead magnet] — score [ /20] — offered as: "[permission question]"
 Real urgency (if any): [capacity, cohort, scheduled change] / none
 Packages: [Top tier first — name, unit, price] [Middle] [Entry, under approval threshold of ~$X]
 Cost of doing nothing: [their number now] → [in 6–12 months] → [who feels it]
@@ -282,6 +301,14 @@ Familiar anchor (for new categories): "Think of it as [known tool/workflow], but
 Never say: [disparaging lines, unprovable claims]
 ```
 
+## Related playbooks
+
+- `sales-context`: to save the finished ICP, offer and proof points so every other skill reads them.
+- `prospect-research`: to research individual accounts on the list and find a fresh reason to reach out.
+- `email-deliverability`: for bounce and complaint stop-lines, sending limits and domain health once the list is clean.
+- `cold-email`: to turn the offer and front-end offer into copy.
+- `competitive-selling`: when a named competitor is in a live deal, beyond the positioning sheet here.
+
 ## Learned from
 
 - Alex Hormozi (Acquisition.com; "$100M Sales Team" training and Scale or Fail consults)
@@ -290,3 +317,4 @@ Never say: [disparaging lines, unprovable claims]
 - Sell Better panel: Margaret (Woodpecker), Harini, Leslie Venetz, Heath (Mixmax), Will Aitken, James Buckley, Michael (Clay solutions partner), Jonathan Gardner
 - Dan Martell, Scott Leese, Erik Fisher, Derek Thompson, Vanessa Van Edwards on Mark Cuban (expert videos set)
 - Jeremy Miner (NEPQ), for the pain and fear-of-future-pain drivers
+- General industry practice for hard and soft filters, list hygiene and the lead-magnet builder (no single named source)

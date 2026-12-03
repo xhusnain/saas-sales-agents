@@ -1,18 +1,27 @@
 {
   "name": "saas-sales-agents",
-  "owner": { "name": "xhusnain" },
+  "owner": {
+    "name": "xhusnain"
+  },
   "metadata": {
     "description": "Sales agents and playbooks for B2B and SaaS selling",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "saas-sales-agents",
       "source": "./",
-      "description": "A team of sales agents and playbooks for B2B and SaaS selling, from first cold touch to renewal.",
-      "version": "0.1.0",
+      "description": "A B2B and SaaS sales team for Claude: 20 playbooks and 6 agents from first cold touch to renewal, learned from real sellers, with evals.",
+      "version": "0.2.0",
       "category": "sales",
-      "tags": ["sales", "saas", "b2b", "outbound", "cold-email", "cold-calling"]
+      "tags": [
+        "sales",
+        "saas",
+        "b2b",
+        "outbound",
+        "cold-email",
+        "cold-calling"
+      ]
     }
   ]
 }

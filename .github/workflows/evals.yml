@@ -1,0 +1,41 @@
+name: evals
+
+# Runs the model-graded evals. Manual only, because each run calls the Claude API.
+# Needs an ANTHROPIC_API_KEY repository secret.
+on:
+  workflow_dispatch:
+    inputs:
+      skill:
+        description: "Only this skill (blank = all)"
+        required: false
+      trigger_only:
+        description: "Trigger checks only (cheaper)"
+        type: boolean
+        default: false
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Run evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          ARGS="--model sonnet --judge-model sonnet --jobs 4"
+          [ -n "${{ inputs.skill }}" ] && ARGS="$ARGS --skill ${{ inputs.skill }}"
+          [ "${{ inputs.trigger_only }}" = "true" ] && ARGS="$ARGS --trigger-only"
+          python3 scripts/run_evals.py $ARGS | tee evals-summary.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            evals/results/
+            evals-summary.md

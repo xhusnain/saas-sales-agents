@@ -1,8 +1,19 @@
 {
   "name": "saas-sales-agents",
-  "version": "0.1.0",
-  "description": "A team of sales agents and playbooks for B2B and SaaS selling: offer and ICP, prospect research, cold email, cold calling, discovery, demos, objections, closing, follow-up, founder-led sales, pipeline and retention. Distilled from hundreds of hours of working sales teachers.",
-  "author": { "name": "xhusnain" },
+  "version": "0.2.0",
+  "description": "A B2B and SaaS sales team for Claude: 20 playbooks and 6 agents covering offer and ICP, research, deliverability, cold email, replies, cold calling, call debriefs, discovery, demos, objections, competitors, closing, deal review, follow-up, pipeline and retention. Distilled from hundreds of hours of working sales teachers, with evals.",
+  "author": {
+    "name": "xhusnain"
+  },
   "license": "MIT",
-  "keywords": ["sales", "saas", "b2b", "cold-email", "cold-calling", "outbound", "discovery", "closing"]
+  "keywords": [
+    "sales",
+    "saas",
+    "b2b",
+    "cold-email",
+    "cold-calling",
+    "outbound",
+    "discovery",
+    "closing"
+  ]
 }

@@ -173,6 +173,8 @@ Use for senior readers, problem-unaware accounts, or when meeting asks are getti
 
 Rule (Murray): acknowledge, give one reason it still makes sense to meet, ask again. Keep a bank of these and add one line of context per prospect.
 
+These are quick single answers. For a batch of replies, out-of-office and bounce handling, angry replies, and what an agent may send without a human, use the `reply-handling` skill.
+
 | Reply | Response |
 |---|---|
 | "Take me off your list" | "Understood, done. Thanks for letting me know." Remove them. Nothing else. |

@@ -1,6 +1,6 @@
 # Review examples
 
-Worked teardowns to model review mode on. Examples 1-5 are reconstructed from cases the experts discussed (paraphrased, details neutralised). Example 6 is an invented draft scored end to end in the exact output format review mode should produce.
+Worked teardowns to model review mode on. Examples 1-5 are reconstructed from cases the experts discussed (paraphrased, details neutralised). Example 6 is an invented draft scored end to end in the exact output format review mode should produce. Example 7 is an invented draft full of AI tells.
 
 ---
 
@@ -137,3 +137,47 @@ Why: the weak line repeats the news and offers to "show", which reads as "sell".
 > Sam
 
 **Test next**: keep the body; A/B the subject line only (observation vs priority) on the next 50 sends.
+
+---
+
+## Example 7. The email that reads machine-written (invented draft)
+
+**User's draft.** Follow-up 1 to heads of operations at dental groups.
+
+> Subject: Unlocking your team's potential
+>
+> Hi [First name],
+>
+> I hope this message finds you well. Scheduling isn't just a front-desk task. It's the heartbeat of your practice.
+>
+> The problem? Missed appointments, double bookings and overworked staff. The solution? A smarter, faster, more connected way to fill your calendar.
+>
+> No long contracts. No complicated setup. No headaches.
+>
+> Would you be open to a quick chat to explore how we can take your scheduling to the next level?
+
+**Verdict.** Six AI tells in 70 words; a buyer who sees three such emails a day deletes it at line one. The content problem underneath is the same as ever: no observation about them, no proof, a passive ask.
+
+| Line | Tell | Why it costs replies |
+|---|---|---|
+| "Unlocking your team's potential" | Inflated stakes in the subject | Promises nothing checkable; reads as a newsletter |
+| "I hope this message finds you well" | Stock opener | Wastes the preview line |
+| "isn't just a front-desk task. It's the heartbeat..." | Set-up and twist | Pattern-matches to generated copy; says nothing |
+| "The problem? ... The solution? ..." | Self-answered questions | Same |
+| "smarter, faster, more connected" | Tidy triplet | Three vague adjectives instead of one fact |
+| "No long contracts. No complicated setup. No headaches." | Rhythmic negation list | Defends against objections nobody raised |
+| "take your scheduling to the next level" | Inflated stakes plus passive ask | Asks for nothing specific |
+
+**Rewrite** (bracketed facts must come from the user):
+
+> Subject: Same-day cancellations at [Group]
+>
+> Hi [First name],
+>
+> Following up on my note about cancelled appointments. [Peer dental group, similar size] now refills most same-day cancellations from a waitlist without the front desk calling round.
+>
+> Could we take 15 minutes on Tuesday or Thursday to see whether that gap exists across your [number] sites?
+>
+> Reply "no thanks" and I won't email again.
+
+**Test next**: keep the rewrite and A/B only the proof line (peer result vs a question about their cancellation rate).

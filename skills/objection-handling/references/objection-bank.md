@@ -24,6 +24,11 @@ Contents
 17. I'm busy / in a meeting [cold]
 18. I'm not the right person [cold]
 19. Friendly but not moving (no objection stated)
+20. We need more information / options / references (indecision)
+21. My CFO / IT / legal says… (relayed through a champion)
+22. Can it integrate with / does it do [X]? (capability)
+23. Security questionnaire / SOC 2 / "we need SSO"
+24. Where is our data stored? (data residency)
 
 ---
 
@@ -58,6 +63,8 @@ Contents
 - [deal] "Is that because there's no budget available at all this year, or because it isn't set aside for this yet?" → allocation: "If what we've covered holds up, would it be worth making the case for it? What would [finance/approver] need to see?"
 - [cold] "Got it. This wouldn't be a conversation about spend. It's to understand your priorities so that when budget opens we're not starting from zero. Does Thursday or Friday work?"
 
+**If the limit is real** (allocation confirmed impossible, value agreed), change the terms rather than the value story, in this order: phased start → smaller first scope → later start date → help the champion build the case for next cycle → disqualify with a dated re-entry.
+
 **Don't say:** "What if we did a payment plan?" before you know which case it is. Hormozi's consumer "be resourceful, find the money" close: inappropriate in B2B.
 
 ---
@@ -75,7 +82,7 @@ Contents
 - "That's useful to know. What does their [price] include?" … "To get you to [outcome] it takes [A, B, C]. Their proposal covers A and C. I can match their number if we drop B. Would that still get you to [outcome]?"
 - "Suppose we were the same price. Which would you go with, and why?"
 
-**Don't say:** anything negative about the competitor. Use Leese's form: "What I hear is they're strong at [X] and struggle with [Y]; that's why teams come to us for [Y]."
+**Never** repeat the buyer's figure as fact; scope often differs. For a named rival in a live deal, use competitive-selling's half-price protocol. **Don't say:** anything negative about the competitor. Use Leese's form: "What I hear is they're strong at [X] and struggle with [Y]; that's why teams come to us for [Y]."
 
 ---
 
@@ -122,7 +129,7 @@ Contents
 - "Of course. So I can help, what's the main thing you'd be weighing: the cost, whether it will work for [team], or the timing?"
 - "Makes sense. How long do decisions like this usually take you? … Let's put 20 minutes on [date] to hear where you landed, yes or no. Does [time] work?"
 
-**Don't say:** "Take all the time you need" with no next step. Hormozi's "do you think hesitating is why you're in this position?" (insulting in B2B).
+**Indecision branch:** if they already agree on value and the list of things to think about keeps changing, it is fear of choosing wrong, not a hidden objection. Use entry 20. **Don't say:** "Take all the time you need" with no next step. Hormozi's "do you think hesitating is why you're in this position?" (insulting in B2B).
 
 ---
 
@@ -140,7 +147,7 @@ Contents
 - "Explaining in five minutes what took us an hour is hard. Could we get 20 minutes with [boss] this week? I'll keep it to [their two priorities]." (adapted from Saad)
 - If they will present it alone: "Let's build the one-page case together now so it lands the way you'd want." (See closing skill: champion kit.)
 
-**Don't say:** "Can't you just decide?" Hormozi's three-day refund to get around an absent spouse (consumer only).
+**If the champion relays it** ("my boss says…"), use entry 21. **Don't say:** "Can't you just decide?" Hormozi's three-day refund to get around an absent spouse (consumer only).
 
 ---
 
@@ -192,7 +199,7 @@ Contents
 - [cold] "Got it, that's partly why I called. A lot of our customers came from [competitor]. If there's ever a fit, great; this is just to get introduced. Does Thursday or Friday work?"
 - [deal] "Are you happy with what you get from it? … If you could change one thing about how [area] works today, what would it be?"
 
-**Don't say:** "How's that going?" or "Are you open to switching?" on a cold call (invites "fine"). Any criticism of the competitor.
+**In a live deal** with a named rival or a displacement, see competitive-selling (mention types, incumbent displacement). **Don't say:** "How's that going?" or "Are you open to switching?" on a cold call (invites "fine"). Any criticism of the competitor.
 
 ---
 
@@ -207,7 +214,7 @@ Contents
 
 **Say:** "What have you tried so far? … While [engineer] works on this for [months], what's not getting done, and what does that cost? … From what you've said, two attempts over [period] cost about [amount] without a result. This would be [price], from a team that does only this."
 
-**Don't say:** "Your team can't do it."
+**Don't say:** "Your team can't do it." (A full "build it ourselves" card is in competitive-selling's battlecard template.)
 
 ---
 
@@ -321,3 +328,70 @@ Contents
 **Say:** "Can I ask, what's stopping this from moving: the price, confidence it'll work for [team], or timing? … Just curious, why that one?"
 
 **Don't say:** "Just checking in" follow-ups with no question.
+
+---
+
+## 20. "We need more information / another option / one more reference" (indecision) [deal]
+
+**Usually means:** they agree on value but fear choosing wrong and owning it (the indecision diagnosis credited to Dixon and McKenna). Each request answered produces another. More value, urgency or fear of missing out makes it worse.
+
+**Patterns:** *Test it*: "What would you need to be sure of to go ahead?" (a specific answer is a true objection; a changing list is indecision). *One recommendation*, not more options. *Enough information, smaller step*: say they have what they need, then shrink the first decision (phased start, pilot with an end date and a measure, an exit point).
+
+**Say:** "Honestly, I don't think another demo will tell you anything new. If I were in your seat I'd start with [plan] for [one team], because you said [reason]. If it doesn't hit [measure] by [date], you stop. Would that make the decision easier?"
+
+**Don't say:** "This price is only good until Friday" (unless it is true, and then say it once). A menu of five options.
+
+---
+
+## 21. "My CFO / IT / legal says…" (relayed through a champion) [deal]
+
+**Usually means:** a real stakeholder concern, softened or sharpened in the retelling, or the champion's own doubt attributed to someone else.
+
+**Patterns:** *What exactly was said* (the words, the comparison, the only concern?). *Equip the champion* with a one page that reads like their own due diligence (closing's champion kit). *Ask to join* for 15 minutes; a refusal tells you about the champion. Several objectors: map each to their incentive (SKILL.md section 4b).
+
+**Say:** "Thanks for telling me. What were [CFO]'s exact words, and what was it compared with? … Would it help if I joined 15 minutes with them so you're not carrying this alone? If not, let's build the one page together now."
+
+**Don't say:** "Can I just go around you to the CFO?" or anything the champion would be embarrassed to forward.
+
+---
+
+## 22. "Can it integrate with / does it do [X]?" (capability) [cold] [deal]
+
+**Usually means:** a genuine requirement, or a test of whether you will be straight with them. It is a capability question, not a value objection: never answer it by re-selling value.
+
+**Patterns:** *Three honest answers*: yes (show it), planned (a date you can stand behind plus today's workaround), no (say so). Then *ask about the workflow behind it*: the need may be met another way, or matter less than it sounded.
+
+**Say:** Yes: "Yes. Can I show you how it works with [their system] now?" Planned: "Not today. It's planned for [date we can commit to]; until then teams use [workaround]. Would that work for you meanwhile?" No: "No, we don't. What does [X] let you do in your process? There may be another way, or we may not be the right fit."
+
+**Don't say:** "Yes" when the answer is "probably" or "we could build it". A roadmap date you have not confirmed.
+
+---
+
+## 23. Security questionnaire / "Are you SOC 2?" / "We need SSO" [deal]
+
+**Usually means:** a condition set by security, IT or procurement, often by someone you have not met. Treat it as a process to run early, not an objection to argue.
+
+**Patterns:** *Start early:* send the security pack during the evaluation, not after the verbal yes. Ask who owns the review and their timeline. *Exact facts only:* name the certifications or reports you hold and their scope. A SOC 2 report is an independent CPA examination against the AICPA Trust Services Criteria (security is always in scope; availability, processing integrity, confidentiality and privacy are optional); Type 1 covers control design at a point in time, Type 2 also covers operation over a period. Mark partial questionnaire answers as partial. *SSO up front:* say which plans include SSO, which protocols, and whether provisioning exists. A surprise plan upgrade at procurement becomes a late price objection. *Offer your security lead* for a call.
+
+**Say:** "Happy to. Who leads the security review on your side, and when do they need it back? I'll send our pack today: [reports/certifications held], policies and sub-processor list. For anything it doesn't cover, I'll bring in [security lead]."
+
+**Don't say:** "We're basically SOC 2 compliant" or "SOC 2 is in progress so assume yes." Any answer on security, SLAs or liability not confirmed by its owner. Not legal advice; check your own counsel.
+
+---
+
+## 24. "Where is our data stored?" (data residency) [deal]
+
+**Usually means:** a legal or policy requirement (often EU/EEA personal data, public sector or health), or a precaution after a past problem.
+
+**Patterns:** *Be exact*: where data is stored and processed, which sub-processors, whether a region can be chosen. *Know the frame:* for personal data leaving the EU/EEA, GDPR Chapter V applies: a Commission adequacy decision for the destination, or safeguards such as standard contractual clauses. Route the detail to whoever owns privacy. *Ask what they need:* "Is this a written policy, or a preference? Which data does it cover?"
+
+**Say:** "Good question. Customer data is stored in [region], processed by [sub-processors, regions], and [can / can't] be pinned to [their region]. Is your requirement a written policy? If so, I'll get our [privacy lead] to walk your team through the transfer terms."
+
+**Don't say:** "Everything stays in the EU" unless every sub-processor is covered. Guesses about the law. Not legal advice; check your own counsel.
+
+---
+
+## Sources (factual points in entries 23–24, checked 2026-12-03)
+- AICPA, SOC 2 guide (Trust Services Criteria): https://www.aicpa-cima.com/cpe-learning/publication/soc-2-reporting-on-an-examination-of-controls-at-a-service-organization-relevant-to-security-availability-processing-integrity-confidentiality-or-privacy
+- Commission Implementing Decision (EU) 2021/914, standard contractual clauses: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32021D0914
+- EDPB Guidelines 05/2021 on Article 3 and Chapter V GDPR: https://www.edpb.europa.eu/system/files/2023-02/edpb_guidelines_05-2021_interplay_between_the_application_of_art3-chapter_v_of_the_gdpr_v2_en_0.pdf

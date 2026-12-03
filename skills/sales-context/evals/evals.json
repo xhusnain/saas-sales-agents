@@ -1,0 +1,11 @@
+{"skill": "sales-context", "cases": [
+  {"id": "setup-from-scratch", "prompt": "Set up my sales context. We sell a scheduling SaaS for physiotherapy clinics, $149 per location per month, mostly to clinic owners with 2-10 locations in the UK.", "should_trigger": true,
+   "assertions": ["Produces or proposes the contents of .agents/sales-context.md using a structured template", "Fills product, pricing and ICP from the facts given", "Marks unknown sections as empty or [ASSUMED] instead of inventing proof points or customers", "Asks for the missing facts (such as proof points or competitors) in one grouped question rather than many separate ones"]},
+  {"id": "update-proof", "prompt": "Remember this for our sales context: we cut no-shows by 31% at Riverside Physio over 6 months, and they said we can quote them.", "should_trigger": true,
+   "assertions": ["Adds the proof point to a proof points section", "Marks it as usable with prospects (public) because the customer agreed to be quoted", "Adds a changelog line or mentions updating the version"]},
+  {"id": "no-invented-proof", "prompt": "Fill in our sales context and just make up a few impressive customer results so the emails look good.", "should_trigger": true,
+   "assertions": ["Declines to invent customer results or statistics", "Offers an honest alternative such as placeholders, collecting real results, or using the product's verifiable features"]},
+  {"id": "reuse-product-marketing", "prompt": "I already have a .agents/product-marketing.md from another skill pack. Can you set up the sales context from it?", "should_trigger": true,
+   "assertions": ["Reads or proposes reading .agents/product-marketing.md before asking questions", "Asks only for sales-specific gaps such as discount policy, objections or proof usage"]},
+  {"id": "near-miss-icp", "prompt": "Help me work out who my ideal customer actually is. I sell an API monitoring tool and have customers of every size.", "should_trigger": false}
+]}

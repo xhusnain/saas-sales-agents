@@ -47,6 +47,42 @@ Finch's core point: selling the same product to an individual and to a business 
 - Individual sign-ups at a large company are not a deal (Finch). His example: a founder whose app was used by a few top performers at a big agency thought he was close to a large deal; they were paying out of pocket and would rarely carry it through the organisation. Use them as guides and reach people with budget; four or five sign-ups from one company is the cue to call.
 - Junior sign-ups from ICP companies are signals to contact the manager (Michael).
 
+**Product-led outbound: reach out when usage says so** (general practice for self-serve SaaS).
+Free and trial users already tell you who needs help or is ready to buy. A short, human note at
+that moment beats any cold sequence.
+
+Triggers, strongest first:
+
+| Trigger | Why it matters | Who to write to |
+|---|---|---|
+| Plan limit or usage ceiling hit | They need more than the free plan gives | The user who hit it |
+| Unusually large job (a big import, many records, a heavy workload) | Real work, not a test | The user |
+| Teammates invited (e.g. three or more active users at one company) | It is spreading inside the account | The budget holder, with the user's knowledge |
+| Sign-up from an ICP company with a work email | Fit is proven before usage | The user; the manager if the user is junior (Michael) |
+| Repeat visits to pricing or upgrade pages by an active user | Considering paying | The user |
+| A system of record connected (CRM, billing, calendar) | Switching cost is building | The user |
+
+Rules:
+- A plain note from a named person, sent within hours of the trigger, not days.
+- Talk about the job they are doing, never the events you logged. "Teams importing that much
+  usually hit [problem] next; want a 15-minute setup check?" not "I saw you imported 4,812 rows at 2:14pm."
+- Help first, upgrade second: the first message offers a fix, a tip or a setup call.
+- One ask per message. Stop when they upgrade, say no, or stay silent for two weeks.
+- For the groundswell case, approach the budget holder with the usage as proof at team level
+  (how many people, which teams, how long), never individual activity, and offer to set it up
+  properly for the whole team.
+- Make sure your privacy notice and terms cover using product data for this kind of contact.
+  Not legal advice; check your own counsel.
+- Measure each trigger by trigger-to-upgrade (or trigger-to-meeting) within 14 days; drop the
+  triggers that do not convert.
+
+Template (invented):
+> Subject: your [job] setup
+>
+> Hi [name], I'm [founder name], one of the founders of [product]. Teams running [job] at your
+> size usually run into [specific next problem]. Happy to spend 15 minutes making sure your setup
+> handles it. Worth it this week?
+
 **Hormozi's paid-challenge-as-trial** (consumer and community products): a short paid event positioned as a low-cost trial of the subscription, so attendees continue unless they cancel. His estimate for one business: about 55% stayed versus 22% opting in. Mainly relevant to B2C or prosumer SaaS.
 
 ## 3. Trials and pilots in B2B

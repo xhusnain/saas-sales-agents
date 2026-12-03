@@ -1,0 +1,17 @@
+Opportunity Name,Owner,Stage,Amount,Close Date,Last Activity,Next Step,Next Step Date,Contacts Engaged,Stage Entered,Close Date Changes,Closed Date
+Northside Clinics,Dana,Commit,48000,2026-12-19,2026-12-01,Order form review with legal,2026-12-08,4,2026-11-20,0,
+Lakeview Physio Group,Dana,Proposal,30000,2026-12-22,2026-11-30,CFO pricing walk-through,2026-12-05,3,2026-11-10,1,
+Harbor Dental Partners,Sam,Proposal,22000,2026-12-15,2026-11-12,,,1,2026-10-01,3,
+Pinecrest Family Health,Sam,Evaluation,18000,2026-12-18,2026-11-28,Trial review call,2026-12-04,2,2026-11-15,0,
+Riverbend Vet Clinics,Dana,Evaluation,26000,2027-01-30,2026-11-25,Security questionnaire back,2026-12-10,3,2026-11-05,0,
+Oakridge Ortho,Sam,Discovery,15000,2026-12-20,2026-11-27,Second meeting with practice manager,2026-12-06,1,2026-11-25,0,
+Summit Eye Care,Dana,Qualified,20000,2027-02-15,2026-11-02,Send case study,2026-11-20,1,2026-10-10,0,
+Bayside Pediatrics,Sam,Evaluation,12000,2026-11-28,2026-11-10,Follow up,,1,2026-09-20,2,
+Meadow Health,Dana,Qualified,16000,2027-01-15,2026-11-29,Discovery recap call,2026-12-09,2,2026-11-18,0,
+Cedar Lane Dental,Sam,Discovery,9000,2027-01-20,2026-12-02,Demo booked,2026-12-11,1,2026-11-30,0,
+Willow Clinics,Dana,Closed Won,35000,2026-10-28,2026-10-28,,,4,2026-10-28,0,2026-10-28
+Granite Health,Sam,Closed Won,24000,2026-11-14,2026-11-14,,,3,2026-11-14,1,2026-11-14
+Elm Street Medical,Dana,Closed Lost,28000,2026-11-05,2026-11-05,,,2,2026-11-05,2,2026-11-05
+Brookfield Dental,Sam,Closed Lost,14000,2026-10-15,2026-10-15,,,1,2026-10-15,0,2026-10-15
+Ashford Physio,Dana,No Decision,19000,2026-11-20,2026-10-30,,,1,2026-11-20,3,2026-11-20
+Fairview Clinics,Sam,Closed Won,21000,2026-09-12,2026-09-12,,,3,2026-09-12,0,2026-09-12

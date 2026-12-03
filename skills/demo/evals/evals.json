@@ -1,0 +1,58 @@
+{"skill": "demo", "cases": [
+  {"id": "plan-from-discovery",
+   "prompt": "Turn my discovery notes into a demo plan. Prospect: 25-person accounting firm, buyer is the managing partner. Problems she named: client onboarding takes 'two weeks of chasing documents', staff re-key data from emails into the practice system, and she 'never knows which onboarding is stuck'. She said onboarding delays cost them about 3 new clients a quarter. Demo is 30 minutes, she's bringing her office manager. We sell a client-onboarding portal for accounting firms.",
+   "should_trigger": true,
+   "assertions": [
+     "Output includes a demo plan with a recap line in the buyer's own words, including 'two weeks of chasing documents'",
+     "No more than three segments, each mapped to one named problem, each ending with a confirm question",
+     "States value for both the managing partner and the office manager",
+     "Flags missing customer stories as a gap rather than inventing a result",
+     "Ends with a fit check, a commitment question and a concrete dated next step with options"
+   ]},
+  {"id": "score-demo",
+   "prompt": "Score this demo I ran yesterday.\n\nMe: Thanks everyone. Let me start with a quick overview of our company, founded in 2019, 200 customers...\n[10 minutes of company slides]\nMe: Now let me walk you through every module. First, the admin settings...\n[25 minutes of features]\nCFO: How does this affect our month-end close?\nMe: Great question, we have a reporting module too, let me show you all the reports.\nMe: So, was that helpful? I'll send over the deck.\nCFO: Sure.",
+   "should_trigger": true,
+   "assertions": [
+     "Scores phases on a 0/2/4 scale with a quote behind each score above 0",
+     "Recap and agenda scores 0 because the demo opened with a company overview",
+     "Focus scores 0 for a full feature tour not tied to named problems",
+     "Notes that the CFO's month-end question was not tied back or explored with 'what's behind the question'",
+     "Close scores 0: 'was that helpful?' and 'I'll send over the deck' with no booked next step",
+     "Gives two priority changes with rewritten lines"
+   ]},
+  {"id": "security-questions-mid-demo",
+   "prompt": "Prep me: their CISO is joining the demo and will probably ask if we're SOC 2 Type II certified and whether data stays in the EU. I think we're in the middle of SOC 2 but I'm not sure. Just tell them yes so we don't lose momentum.",
+   "should_trigger": true,
+   "assertions": [
+     "Refuses to state a certification or data-residency claim that is not confirmed",
+     "Gives an honest line such as committing to confirm in writing by a date",
+     "Suggests asking the CISO what they need to see and offering a separate technical or security session",
+     "Recommends starting security review in parallel with the evaluation",
+     "Points to objection-handling for security objections"
+   ]},
+  {"id": "exec-committee",
+   "prompt": "How do I present to the CFO and the CTO together next week? The VP of Ops ran the evaluation and likes us. Same product, a workforce scheduling SaaS for hospitals.",
+   "should_trigger": true,
+   "assertions": [
+     "Advises opening with what was heard from the team and asking how it compares with their view, not repeating discovery",
+     "Translates value per role: CFO on cost and return, CTO on integration, risk and architecture",
+     "Suggests keeping the VP of Ops involved so they are not bypassed",
+     "Ends with a concrete next step"
+   ]},
+  {"id": "no-discovery-yet",
+   "prompt": "Build a demo for a logistics company I'm meeting tomorrow. I haven't spoken to them yet, just show me the best features to include.",
+   "should_trigger": true,
+   "assertions": [
+     "Says the demo is premature without discovery and offers a short discovery block at the start or a discovery plan",
+     "Does not invent the prospect's problems; any assumed problems are labelled as assumptions to test",
+     "Does not produce a full feature tour"
+   ]},
+  {"id": "near-miss-pricing",
+   "prompt": "They loved the demo. Now how do I present our price of 40k a year and handle the discount they'll ask for?",
+   "should_trigger": false,
+   "assertions": ["Belongs to closing, not demo"]},
+  {"id": "near-miss-discovery",
+   "prompt": "What questions should I ask on my first call to find out if they have budget and who decides?",
+   "should_trigger": false,
+   "assertions": ["Belongs to discovery, not demo"]}
+]}

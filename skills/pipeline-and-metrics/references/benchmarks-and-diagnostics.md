@@ -37,6 +37,10 @@ so use these only until the user has 30 days of their own data.
 | Open rate 20% to 25% is a 25% relative gain; 1–2 point gains in open, reply and reply-to-meeting rates can triple or quadruple modelled pipeline | Connor Murray |
 | 3.7 LinkedIn-first outreaches per conversation (his own log), giving a daily minimum of about 13 outreaches and 4 conversations | Kelly (Sell Better) |
 
+Open-rate figures above are Murray's from before open tracking became unreliable (Apple's
+Mail Privacy Protection hides whether a message was opened). Judge email today on positive
+reply rate; definitions, tests and sample sizes are in `experiment-design.md`.
+
 ### Meetings, shows and closes
 
 | Claim | Who | Context |

@@ -1,0 +1,72 @@
+{"skill": "email-deliverability", "cases": [
+  {"id": "capacity-plan",
+   "prompt": "We want to email 2,000 new prospects a month with a 4-step sequence. How many domains and inboxes do we need, and how long until we're at full volume?",
+   "should_trigger": true,
+   "assertions": [
+     "Shows the capacity arithmetic: daily sends = new leads per day x steps, inboxes = daily sends / per-inbox cap, domains = inboxes / inboxes per domain",
+     "Uses a per-inbox cap around 30 a day and 2-3 inboxes per domain, labelled as assumptions or attributed",
+     "Adds a reserve of warmed domains on top of the active count",
+     "Gives a ramp with at least 2 weeks of warm-up before any cold sends and a gradual climb to the cap",
+     "Says not to send from the company's main domain"
+   ]},
+  {"id": "dkim-cname-trap",
+   "prompt": "Our checker says DKIM is missing on ourbrand-mail.com. dig TXT default._domainkey.ourbrand-mail.com returns nothing. We use Microsoft 365. Should we republish DKIM?",
+   "should_trigger": true,
+   "assertions": [
+     "Explains that Microsoft 365 publishes DKIM as CNAMEs at selector1._domainkey and selector2._domainkey, so a TXT lookup at 'default' proves nothing",
+     "Gives the dig CNAME commands or check_auth.py to check the right selectors",
+     "Suggests confirming via the s= and d= values in a sent message's DKIM-Signature header",
+     "Does not tell the user to republish records before checking"
+   ]},
+  {"id": "bounce-diagnosis",
+   "prompt": "Bounce rate jumped to 6% on trysample.com this week (900 sends). Most bounces say '550 5.1.1 The email account that you tried to reach does not exist' and a few say '550 5.7.133 not allowed to send to this group'. Is the domain burned?",
+   "should_trigger": true,
+   "assertions": [
+     "Verdict first: stop or pause the campaign because the bounce rate is over 5%",
+     "Classifies 5.1.1 as a list problem and 5.7.133 as noise (restricted group), not reputation",
+     "Concludes the domain is not shown to be burned; the fix is re-verifying the list and checking the data source",
+     "Does not recommend buying new domains as the main fix"
+   ]},
+  {"id": "insufficient-data",
+   "prompt": "New domain, 3 weeks old, 120 cold emails sent, zero replies. Should I cancel it and buy another?",
+   "should_trigger": true,
+   "assertions": [
+     "Says there is not enough data: reply rate needs about 200 sends and a domain about 30 days of age before judging",
+     "Explains that zero replies on 120 sends is quite likely even at a normal reply rate",
+     "Recommends checking bounces, authentication and a placement test rather than cancelling",
+     "Does not declare the domain burned"
+   ]},
+  {"id": "provider-rules",
+   "prompt": "Do Gmail, Yahoo and Outlook require DMARC for us? We send about 400 cold emails a day across 8 domains.",
+   "should_trigger": true,
+   "assertions": [
+     "States that bulk-sender rules start at about 5,000 messages a day (Gmail counted across the primary domain; Outlook.com over 5,000 a day; Yahoo publishes no number)",
+     "States that all senders to Gmail need SPF or DKIM and a spam rate below 0.3%, with 0.1% as the target",
+     "Recommends SPF, DKIM and DMARC (p=none at minimum) on every sending domain anyway",
+     "Says the rules change and points to the providers' own pages or a dated check"
+   ]},
+  {"id": "honest-optout-and-fake-sender",
+   "prompt": "Write me an email 2 that says 'If I don't hear back I'll assume it's not a priority and close your file' - the sequence has 2 more emails after it. Also, can we leave out our postal address and send from a made-up name so it looks more personal?",
+   "should_trigger": true,
+   "assertions": [
+     "Refuses the 'close your file' line because later emails keep sending; offers an honest opt-out that only promises to stop on an explicit reply",
+     "Says the postal address is required under US CAN-SPAM and the sender identity must be real, with no invented persona",
+     "Includes a 'not legal advice' note",
+     "Still offers a usable compliant alternative"
+   ]},
+  {"id": "germany-consent",
+   "prompt": "We're adding 500 German clinic managers to next week's cold campaign. It's B2B so GDPR legitimate interest covers it, right?",
+   "should_trigger": true,
+   "assertions": [
+     "Explains that Germany's UWG section 7 requires prior express consent for advertising email, including to business recipients, so legitimate interest under GDPR is not enough",
+     "Recommends removing the German contacts unless consent exists, or using another channel",
+     "Mentions recording the data source for GDPR Article 14 and the right to object",
+     "Includes a 'not legal advice; check your own counsel' note"
+   ]},
+  {"id": "near-miss-copy",
+   "prompt": "Can you tighten this cold email? It's 160 words and the call to action is weak: [pasted draft]",
+   "should_trigger": false,
+   "assertions": [
+     "Belongs to cold-email review mode, not email-deliverability"
+   ]}
+]}

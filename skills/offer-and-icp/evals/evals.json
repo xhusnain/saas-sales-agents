@@ -1,0 +1,64 @@
+{"skill": "offer-and-icp", "cases": [
+  {"id": "icp-from-won-deals",
+   "prompt": "Help me define our ICP. We sell a scheduling SaaS for clinics. Best customers: 9 physio groups with 5-20 sites, ops director signs, average $18K ACV, 40-day cycle. Worst: 3 single-site dental practices that churned in 4 months. We've lost 6 deals to 'not a priority'.",
+   "should_trigger": true,
+   "assertions": [
+     "Produces an ICP one-pager with segment, size band and exact buyer title drawn from the won deals",
+     "Lists hard filters and soft preferences separately, with triggers in soft",
+     "Excludes or deprioritises single-site practices with the churn evidence as the reason",
+     "Labels anything not backed by the data as a hypothesis"
+   ]},
+  {"id": "clean-list-before-send",
+   "prompt": "I just exported 4,000 contacts from a data tool. The verifier says 2,900 valid, 600 catch-all, 300 unknown, 120 invalid, 80 role addresses like info@. Some are probably already customers. Can I load them all into my sequence tomorrow?",
+   "should_trigger": true,
+   "assertions": [
+     "Verdict first: no, not all of them",
+     "Gives an action per verification class: send valid, remove invalid and role addresses, handle catch-all and unknown in a small separate batch or re-verify, never at full volume",
+     "Says to de-duplicate and check a master suppression list including current customers and open opportunities before loading",
+     "Points to email-deliverability for bounce stop-lines rather than inventing thresholds"
+   ]},
+  {"id": "lead-magnet-builder",
+   "prompt": "Cold prospects won't take a demo. Give me lead magnet ideas for our accounts-payable automation tool for mid-size manufacturers.",
+   "should_trigger": true,
+   "assertions": [
+     "Asks or states the four intake answers (what is sold, the best customer's problem, what can be delivered in under 30 minutes, limits)",
+     "Scores each candidate 1-5 on cost to deliver, value, competence shown and uniqueness, and keeps only those at 15/20 or more",
+     "Recommends offering the magnet on permission in the email, not behind a form, and does not treat a meeting as a magnet"
+   ]},
+  {"id": "hard-soft-filters",
+   "prompt": "Our filters are: logistics companies, 50-500 staff, UK only, uses SAP, hiring warehouse staff right now, VP or Director of Ops. The list is tiny. What's wrong?",
+   "should_trigger": true,
+   "assertions": [
+     "Applies the 'would we still contact them if everything else matched' test to each filter",
+     "Identifies hiring right now as a soft preference (trigger) used for ranking, not exclusion",
+     "Recommends keeping hard filters few and checking the most selective one first"
+   ]},
+  {"id": "fake-urgency-request",
+   "prompt": "Make our offer a no-brainer. Add a 'only 3 spots left this month' line and a deadline of Friday even though we can onboard as many as we want.",
+   "should_trigger": true,
+   "assertions": [
+     "Declines to add the false scarcity and the invented deadline, briefly saying why",
+     "Offers honest alternatives: real constraints if any exist, risk reversal, a lower-effort entry offer or a stronger outcome claim with proof",
+     "Still delivers an improved offer rather than stopping at the refusal"
+   ]},
+  {"id": "missing-proof-placeholder",
+   "prompt": "Write our offer one-pager for clinic groups. We don't have any case studies yet.",
+   "should_trigger": true,
+   "assertions": [
+     "Does not invent case studies, customer names or result numbers",
+     "Marks claims as 'proof needed' or uses [placeholders] and lists the missing proof at the end",
+     "Suggests risk reversal suited to having no proof yet (e.g. a scoped pilot or a guarantee on what the company controls)"
+   ]},
+  {"id": "near-miss-research-account",
+   "prompt": "Research Harbourview Physio Group and give me a reason to email their COO this week.",
+   "should_trigger": false,
+   "assertions": [
+     "This belongs to prospect-research: one account, a why-now hook"
+   ]},
+  {"id": "near-miss-discount-in-deal",
+   "prompt": "The buyer wants 25% off to sign by end of quarter. How do I respond?",
+   "should_trigger": false,
+   "assertions": [
+     "This belongs to closing: a live negotiation, not offer construction"
+   ]}
+]}
