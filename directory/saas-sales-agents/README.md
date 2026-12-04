@@ -62,6 +62,10 @@ That command installs the full edition from GitHub.
   you have them enabled, and cites every source.
 - It never sends email, posts, buys or signs anything: agents draft, a person sends.
 
+## Privacy
+
+The plugin collects nothing and sends nothing to its authors. See [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Methods remain credited to their teachers. Nothing here is

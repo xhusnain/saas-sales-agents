@@ -187,6 +187,10 @@ in Y market"), corrections and new eval cases. Keep contributions in your own wo
 credit the person whose method you describe, and run `python3 scripts/validate.py`
 before opening a pull request.
 
+## Privacy
+
+The plugin collects nothing and sends nothing to its authors. See [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE). The methods described remain credited to their teachers.

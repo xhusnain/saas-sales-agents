@@ -19,5 +19,6 @@
   ],
   "icon": ".claude-plugin/icon.png",
   "homepage": "https://github.com/xhusnain/saas-sales-agents",
-  "repository": "https://github.com/xhusnain/saas-sales-agents"
+  "repository": "https://github.com/xhusnain/saas-sales-agents",
+  "privacyPolicyUrl": "https://github.com/xhusnain/saas-sales-agents/blob/main/PRIVACY.md"
 }
