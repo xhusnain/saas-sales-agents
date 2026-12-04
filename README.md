@@ -34,6 +34,13 @@ In Claude Code:
 /plugin install saas-sales-agents@saas-sales-agents
 ```
 
+Or install only the skills, for Claude Code or any agent that reads Agent Skills
+([skills.sh](https://skills.sh)):
+
+```
+npx skills add xhusnain/saas-sales-agents
+```
+
 Then set up your context once (product, ICP, proof, voice), so no skill asks twice:
 
 ```
@@ -108,6 +115,25 @@ is reused.
 | `pipeline-and-metrics/scripts/activity_calc.py` | Revenue target → meetings, conversations and dials per day |
 | `pipeline-and-metrics/scripts/winloss_calc.py` | Closed-deal CSV → win rates and loss reasons with sample sizes |
 | `closing/scripts/deal_margin.py` | What a discount or concession really costs in margin and payback |
+
+## What this plugin runs, sends and fetches
+
+- **No hooks, no MCP servers, no telemetry.** Nothing runs on its own; skills and
+  agents are Markdown instructions that Claude reads when a task needs them.
+- **Scripts run only when Claude or you call them**, with Python 3's standard library
+  and no package installs. All of them read local files or numbers you give them and
+  print a result. None of them sends email, posts, buys or writes outside the folder
+  you run them in.
+- **One script uses the network:** `email-deliverability/scripts/check_auth.py` runs
+  read-only DNS lookups with the system `dig` command (TXT, CNAME and MX records for
+  the domain you name), through your normal DNS resolver. Nothing else is sent. It
+  needs `dig` installed (standard on macOS and most Linux).
+- **Files it writes:** the `sales-context` skill keeps `.agents/sales-context.md` in
+  your project, and skills save drafts and reports only where you ask.
+- **Web research** (for example in `prospect-research`) uses Claude's own web tools,
+  when you have them enabled, and cites every source.
+- `scripts/run_evals.py` (for maintainers, not loaded by the plugin) calls the `claude`
+  CLI and so uses your Claude account or API key.
 
 ## Works with other tools
 
