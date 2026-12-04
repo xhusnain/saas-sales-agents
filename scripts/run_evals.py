@@ -32,6 +32,7 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+PLUGIN = ROOT  # plugin folder under test; --plugin to test another (e.g. directory/saas-sales-agents)
 PLUGIN = "saas-sales-agents"
 
 JUDGE_SCHEMA = {
@@ -55,7 +56,7 @@ JUDGE_SCHEMA = {
 
 
 def run_case(prompt, args):
-    cmd = ["claude", "-p", prompt, "--plugin-dir", str(ROOT), "--add-dir", str(ROOT), "--output-format", "stream-json",
+    cmd = ["claude", "-p", prompt, "--plugin-dir", str(PLUGIN), "--add-dir", str(PLUGIN), "--output-format", "stream-json",
            "--verbose", "--no-session-persistence", "--max-turns", str(args.max_turns),
            "--permission-mode", "acceptEdits", "--disallowedTools", "Bash,NotebookEdit"]
     if args.model:
@@ -126,8 +127,12 @@ def main():
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--max-turns", type=int, default=8)
     ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--plugin", default=None, help="plugin folder to test (default: repo root); evals still come from skills/*/evals")
     ap.add_argument("--crowded", action="append", help="extra plugin dir(s) to load alongside")
     args = ap.parse_args()
+    global PLUGIN
+    if args.plugin:
+        PLUGIN = (ROOT / args.plugin).resolve()
 
     jobs = []
     for ev in sorted(ROOT.glob("skills/*/evals/evals.json")):

@@ -1,0 +1,24 @@
+# First resistance: early brush-off bank
+
+Brush-offs in the first 30–90 seconds. Rewrite into the user's words; keep the structure.
+
+**Principles.** Most are reflexes; they haven't hung up (Venetz, Chan); they reject "salesperson", not you (Miner). Murray's tiers: tier 2 rejects the call, tier 1 engages with what you said; frequent tier 2 means fix the opener, tone or relevance. Layer 1 ARA, layer 2 ACE (Murray); acknowledge, permission, one question, never argue (Saad). Answer at the end of their sentence (Murray); flashcards for the top five to ten cover 80% or more of what you hear, by his account. Stop at three asks.
+
+| # | Brush-off (tier) | Why | Handling |
+|---|---|---|---|
+| 1 | Not interested (2) | Reflex before hearing a reason | Murray's "Hail Mary": "Is that because there's no budget, or other priorities are ahead of it?" (a plaster; the fix is a better value statement). Saad: "Is that a no because you genuinely don't need help with [area], or because this is a random cold call?" Partly the call → ten-second pitch; no need → when to call back; budget allocated → pin a month |
+| 2 | Send me an email (2) | Polite exit, a smoke screen (Saad) | Saad: "Sending it after this. So it's relevant, what would you want to see in it?" → "That's what I'd cover in 15 minutes. [A] or [B]?" Rickman: "That's exactly why I'm calling." Saad's stronger, sparing version: "Is this a way of telling me not to call back? I can do that. Otherwise this takes one more minute." Insist → send it and state the callback time |
+| 3 | We use [vendor] (1) | Switching sounds like work | Murray layers 1 and 2 (scripts file). Saad: "Are you happy with the results?" or "What's the one thing that, if it changed, would make you switch?" Miner on "why switch?": "I'm not sure you should yet… You might be better off staying." Never run down the competitor (Buckley) |
+| 4 | How did you get my number? (2) | Privacy annoyance or a trust test; more frequent when slow to say who and why (Murray) | Saad: name the source, offer removal, **wait for the answer**, then one question. Honour every removal |
+| 5 | Busy / call later (2) | Sometimes true; "if he had no time, why did he pick up?" (Saad) | Intent check before agreeing to call back (Saad); pin the time, call exactly then; or re-sell (Rickman) |
+| 6 | No budget (1) | Reflex, or true this year | Murray: "This wouldn't be about spending…" Saad: ask when planning starts, call back that month |
+| 7 | Not now / next quarter (1) | Timing or soft no | Saad: "One month, two?" pin a half-month; his personal callback hook suits warm markets (check gift policies). Harini, Venetz: a specific deferral is pipeline; stay visible with useful material |
+| 8 | Not the right person (2) | True or a dodge; dig, don't bulldoze (Rickman) | Saad: who, name, permission to mention them. Murray: "Then who should I be speaking with? I do think it makes sense for us to talk." Saad: "Before I start pitching randomly, what do you do there?" Up/down/sideways lines: `call-admin.md` |
+| 9 | We do it in-house (1) | Pride; buying feels like admitting a gap | Saad: compliment the team, "what we usually add is [missing piece]"; SaaS: makes their team faster, not replaces it. "How is it working against what you hoped for?" |
+| 10 | Who is this? (2) | The opener didn't say (Murray) | Value statement in one breath, ask (Saad) |
+| 11 | If it's a sales call, no (2) | Pre-emptive defence | Saad: "Honestly, I'm not sure you need this. Give me one line, you tell me if it's relevant, and if not I'll take you off my list. Fair?" then a researched question |
+| 12 | Just tell me the price (1) | Screening | Finch: one sizing fact, conservative range, "in line with what you expected?"; far out → "let's not waste each other's time". Miner: "It depends on [factors]…" Saad: don't volunteer, answer if asked |
+| 13 | What exactly would you do? (1) | Interest, or a way to dismiss on a detail | Saad/Hormozi process frame: "Anyone who tells you before looking at your setup is guessing; that's what the 20 minutes is for." Saad: diagnose ("not a skills problem, it's [missing piece]"). Senior: one quantified result first (Finch) |
+| 14 | Looked at you before, what's different? (1) | Expects a repeat pitch | Finch: "Forget the product. Given [their target], what's the most important thing you're looking at this year?" then same-industry numbers and an out ("if I'm barking up the wrong tree, tell me"). Anecdotes and cross-industry examples were rejected |
+
+**Chan's five steps, capped at three here:** (1) "That's exactly why we need to meet, how's Thursday at 8?" (2) customer story + ask (3) light line of belief + ask (4) shrink to a short intro call (5) "I've caught you at a bad time, how about I call in two weeks?" (he says ~90% accept). B2B buyers are called for years; five refusals can sour the account, so use 4 and 5 as exit rungs. Opposite view: Miner pauses, clarifies, no rebuttals. Say which you use.

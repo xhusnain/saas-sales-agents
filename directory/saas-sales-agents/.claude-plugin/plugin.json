@@ -1,0 +1,23 @@
+{
+  "name": "saas-sales-agents",
+  "version": "0.2.0",
+  "description": "A B2B and SaaS sales team for Claude: 20 playbooks and 6 agents covering offer and ICP, research, deliverability, cold email, replies, cold calling, call debriefs, discovery, demos, objections, competitors, closing, deal review, follow-up, pipeline and retention. Distilled from hundreds of hours of working sales teachers. Directory edition: the same team, condensed and without scripts.",
+  "author": {
+    "name": "xhusnain",
+    "url": "https://github.com/xhusnain"
+  },
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "saas",
+    "b2b",
+    "cold-email",
+    "cold-calling",
+    "outbound",
+    "discovery",
+    "closing"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "homepage": "https://github.com/xhusnain/saas-sales-agents",
+  "repository": "https://github.com/xhusnain/saas-sales-agents"
+}

@@ -19,3 +19,5 @@ jobs:
           for f in $(find skills -path '*/scripts/*.py'); do
             echo "== $f"; python3 "$f" --help > /dev/null
           done
+      - name: Check the directory edition (no scripts, <= 500 KiB, links)
+        run: python3 scripts/check_directory_edition.py

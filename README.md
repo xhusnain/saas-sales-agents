@@ -174,7 +174,8 @@ answers on its own. Full per-skill results are produced by `scripts/run_evals.py
 .claude-plugin/   plugin.json, marketplace.json
 agents/           the six specialist agents
 skills/<name>/    SKILL.md, references/, scripts/, evals/
-scripts/          validate.py, run_evals.py, and sources/ (tools used to collect source material)
+scripts/          validate.py, run_evals.py, check_directory_edition.py, and sources/
+directory/        the directory edition: same skills and agents, condensed, no scripts
 ```
 
 Source transcripts are not part of this repository.
